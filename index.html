@@ -517,7 +517,7 @@
         Без чёрной сетки треугольников и искажений геометрии. С автоматическим переносом цветов из Corona / V-Ray и невидимыми опорными плоскостями для размеров (DI / AL).
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="downloads/MaxToRevit_Setup_v3.3.exe" download
+        <a class="btn btn-primary btn-lg" href="downloads/MaxToRevit_Setup_v3.3.exe" download onclick="trackDownload()"
            data-ru="Скачать бесплатно (5 моделей)"
            data-en="Download Free Trial (5 Models)">
           Скачать бесплатно (5 моделей)
@@ -711,7 +711,7 @@
             <li data-ru="Все функции PRO-версии без урезаний" data-en="All PRO features unlocked">Все функции PRO-версии без урезаний</li>
             <li data-ru="3ds Max 2020–2027 и Revit 2022–2027" data-en="3ds Max 2020–2027 &amp; Revit 2022–2027">3ds Max 2020–2027 и Revit 2022–2027</li>
           </ul>
-          <a class="btn" href="downloads/MaxToRevit_Setup_v3.3.exe" download data-ru="Скачать установщик" data-en="Download Installer">Скачать установщик</a>
+          <a class="btn" href="downloads/MaxToRevit_Setup_v3.3.exe" download onclick="trackDownload()" data-ru="Скачать установщик" data-en="Download Installer">Скачать установщик</a>
         </div>
 
         <div class="price-card featured">
@@ -839,7 +839,36 @@
 </div>
 
 <script>
-  const CHECKOUT_API = "https://maxtorevit-license-server.mrsercing.workers.dev/api/checkout";
+  const API_ORIGIN = "https://maxtorevit-license-server.mrsercing.workers.dev";
+  const CHECKOUT_API = API_ORIGIN + "/api/checkout";
+
+  function sendMetric(endpoint) {
+    try {
+      const url = API_ORIGIN + endpoint;
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob(["{}"], { type: "text/plain" }));
+      } else {
+        fetch(url, { method: "POST", keepalive: true }).catch(() => {});
+      }
+    } catch {}
+  }
+
+  function trackDownload() {
+    sendMetric("/api/track-download");
+  }
+
+  // Anonymous daily visit counter (no personal data or tracking cookies)
+  (function trackDailyVisit() {
+    try {
+      const dayKey = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem("m2r_v_day") !== dayKey) {
+        localStorage.setItem("m2r_v_day", dayKey);
+        sendMetric("/api/track-visit");
+      }
+    } catch {
+      sendMetric("/api/track-visit");
+    }
+  })();
   const PLAN_UI = {
     personal: { name: "Personal (1 PC)", sub: "1 компьютер • Вечная лицензия", price: "2 990 ₽" },
     studio:   { name: "Studio (3 PCs)",  sub: "До 3 компьютеров • Вечная лицензия", price: "6 990 ₽" }
