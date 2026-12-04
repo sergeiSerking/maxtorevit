@@ -3,8 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MaxToRevit — Перенос моделей из 3ds Max в Revit без треугольников</title>
+  <title>MaxToRevit — Перенос моделей из 3ds Max в Revit без треугольников (.RFA)</title>
+  <meta name="description" content="Плагин MaxToRevit для пакетного переноса тяжёлых моделей из 3ds Max (3ddd, Corona, V-Ray) в чистые семейства Autodesk Revit (.rfa) без чёрной сетки треугольников, с точными цветами и размерами DI/AL. Бесплатный триал на 5 моделей." />
+  <meta name="keywords" content="MaxToRevit, 3ds Max to Revit, перенос моделей из 3ds Max в Revit, конвертер 3ds Max Revit, семейства Revit из 3ddd, 3ds Max в RFA без треугольников, плагин для Revit" />
+  <link rel="canonical" href="https://sergeiserking.github.io/maxtorevit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sergeiserking.github.io/maxtorevit/" />
+  <meta property="og:title" content="MaxToRevit — Из 3ds Max в чистые семейства Revit за 2 клика" />
+  <meta property="og:description" content="Пакетная конвертация тяжёлых моделей (700k+ полигонов) из 3ds Max в .RFA без чёрной сетки треугольников, с цветами Corona/V-Ray и опорными плоскостями DI/AL." />
+  <meta property="og:image" content="https://sergeiserking.github.io/maxtorevit/assets/demo_poster.jpg" />
   <link rel="icon" href="assets/favicon.ico" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MaxToRevit",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "3.3",
+    "url": "https://sergeiserking.github.io/maxtorevit/",
+    "downloadUrl": "https://sergeiserking.github.io/maxtorevit/downloads/MaxToRevit_Setup_v3.3.exe",
+    "description": "Batch converter plugin for Autodesk 3ds Max (2020-2027) and Autodesk Revit (2022-2027) that converts heavy 3D furniture and decor models into clean native Revit families (.rfa) with hidden mesh edges, accurate 24-bit Corona/V-Ray colors, and 6 bounding-box reference planes for DI/AL dimensioning.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free Trial (5 Models)",
+        "price": "0",
+        "priceCurrency": "RUB"
+      },
+      {
+        "@type": "Offer",
+        "name": "Personal Lifetime License (1 PC)",
+        "price": "2990",
+        "priceCurrency": "RUB"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio Lifetime License (3 PCs)",
+        "price": "6990",
+        "priceCurrency": "RUB"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Какие версии 3ds Max и Revit поддерживаются в MaxToRevit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Поддерживаются Autodesk 3ds Max 2020–2027 и Autodesk Revit 2022–2027 на Windows 10 и Windows 11 (64-bit). Единый установщик автоматически находит все установленные версии."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как перенести модель из 3ds Max в Revit без чёрной сетки треугольников?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MaxToRevit использует нативное C++ скрытие внутренних рёбер и Smart Chunking при экспорте в DXF 2004, а затем автоматически собирает чистое семейство .rfa с точными 24-битными RGB материалами и 6 невидимыми опорными плоскостями для размеров DI и выравнивания AL."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Есть ли бесплатная пробная версия MaxToRevit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да, доступен бесплатный триал на 5 полноценных конвертаций моделей без регистрации и привязки банковской карты."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #1c1d20;

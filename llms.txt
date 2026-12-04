@@ -1,0 +1,23 @@
+# MaxToRevit
+
+> Batch converter plugin from Autodesk 3ds Max (2020–2027) to clean native Autodesk Revit families (.rfa, Revit 2022–2027) with zero triangulation mesh lines, accurate 24-bit Corona & V-Ray color transfer, and built-in bounding-box Reference Planes for instant dimensioning (DI) and alignment (AL).
+
+## What problems MaxToRevit solves
+- **Eliminates black triangulation lines in Revit:** Exports clean DXF 2004 Polyface Meshes with native C++ edge hiding (`meshop.autoEdge`) and Smart Chunking (auto-splitting meshes under the 32,767-vertex DWG/DXF limit so even 700,000+ polygon sofas convert cleanly without errors).
+- **Accurate colors from 3ds Max (Corona & V-Ray):** Evaluates diffuse colors, multi/sub-object materials, glass transparency, and average texture colors with Linear-to-sRGB Gamma 2.2 correction. Automatically patches DXF entities to BYLAYER so Revit uses exact 24-bit RGB materials instead of distorted 8-bit AutoCAD ACI colors.
+- **Clean 2D floor plans & instant dimensioning (DI / AL):** Automatically creates 6 invisible bounding-box Reference Planes (Left, Right, Front, Back, Top, Bottom) inside every generated `.rfa` family so designers and architects can snap dimensions and align curved furniture effortlessly.
+- **No detached parts or broken pivots:** Bakes world-space transforms via `snapshotAsMesh`, preventing shifted geometry caused by moved pivots, negative scale, or nested groups.
+- **Batch export & import:** Select 10–20 furniture, lighting, plumbing, or decor models at once in 3ds Max (e.g., models from 3ddd / 3dsky / Evermotion), assign Revit categories, and generate all `.rfa` families in one click.
+- **Flexible graphic modes:** Colored mode with black contours, Colored mode without contours, or Clean White mode for architectural drawings.
+
+## Compatibility & Pricing
+- **Supported Software:** Autodesk 3ds Max 2020–2027, Autodesk Revit 2022–2027 (Windows 10/11 64-bit).
+- **Free Trial:** 5 free full-featured model conversions (no registration or credit card required).
+- **Personal License (1 PC, Lifetime):** 2,990 RUB (~$39), one-time payment, offline work after activation, free PC transfer on request.
+- **Studio License (up to 3 PCs, Lifetime):** 6,990 RUB (~$99), one-time payment.
+
+## Official Links
+- Official Website & Free Trial Download: https://sergeiserking.github.io/maxtorevit/
+- Public Offer & License Terms: https://sergeiserking.github.io/maxtorevit/offer.html
+- Privacy & Refund Policy: https://sergeiserking.github.io/maxtorevit/privacy.html
+- Support Email: maxtorevit.support@gmail.com
