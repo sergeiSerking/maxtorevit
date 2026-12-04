@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Получение лицензии — MaxToRevit</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <style>
+    :root {
+      --bg: #1c1d20;
+      --surface: #24262b;
+      --border: #363942;
+      --text: #e6e7ec;
+      --muted: #9a9da8;
+      --accent: #3b7dd8;
+      --accent-hover: #4b8ce6;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --green-border: rgba(34, 197, 94, 0.38);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      line-height: 1.6;
+    }
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    h1 { font-size: 26px; color: #fff; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid #353844;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 18px auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: #86efac;
+      margin-bottom: 16px;
+    }
+    .key-box {
+      background: #14161a;
+      border: 1px solid #3e4555;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 18px 0 22px;
+      text-align: center;
+    }
+    .key-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+    .key-value {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: clamp(19px, 4.2vw, 26px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.06em;
+      user-select: all;
+      margin-bottom: 16px;
+      word-break: break-all;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #2d3038;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #363a44; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #1b1d22;
+      border: 1px solid #2e3139;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+    .meta div span { display: block; color: var(--muted); font-size: 11.5px; }
+    .meta div strong { color: #fff; word-break: break-all; }
+    .steps {
+      background: #1b1d22;
+      border: 1px solid #2e3139;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+    }
+    .steps h3 { color: #fff; font-size: 14.5px; margin-bottom: 10px; }
+    .steps ol { padding-left: 18px; color: #c7cad4; }
+    .steps li { margin-bottom: 6px; }
+    .note { font-size: 12.5px; color: var(--muted); text-align: center; }
+    .note a { color: #8cbce6; }
+    .err-box {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 18px;
+      color: #fca5a5;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .hidden { display: none; }
+    @media (max-width: 520px) {
+      .card { padding: 24px 18px; }
+      .meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="MaxToRevit" />
+      <span>MaxToRevit</span>
+    </a>
+
+    <div id="stateLoading" style="text-align:center;">
+      <div class="spinner"></div>
+      <h1>Проверяем оплату...</h1>
+      <p class="sub" id="loadingMsg">Подтверждаем платёж в ЮKassa и выпускаем ваш персональный лицензионный ключ. Обычно это занимает 2–5 секунд.</p>
+    </div>
+
+    <div id="stateSuccess" class="hidden">
+      <div class="status-pill">✓ Оплата подтверждена</div>
+      <h1>Ваш лицензионный ключ готов!</h1>
+      <p class="sub">Сохраните этот ключ — он бессрочный и привязывается к вашему компьютеру при активации.</p>
+
+      <div class="key-box">
+        <div class="key-label">Лицензионный ключ MaxToRevit</div>
+        <div class="key-value" id="licKeyText">M2R-XXXX-XXXX-XXXX-XXXX</div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="copyBtn" onclick="copyKey()">Скопировать ключ</button>
+          <a class="btn" href="downloads/MaxToRevit_Setup_v3.3.exe" download>Скачать установщик v3.3</a>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div><span>Тариф</span><strong id="metaPlan">—</strong></div>
+        <div><span>Email заказа</span><strong id="metaEmail">—</strong></div>
+        <div><span>Номер заказа</span><strong id="metaOrder">—</strong></div>
+        <div><span>Сумма</span><strong id="metaAmount">—</strong></div>
+      </div>
+
+      <div class="steps">
+        <h3>Как активировать за 30 секунд:</h3>
+        <ol>
+          <li>Установите плагин через <strong>MaxToRevit_Setup_v3.3.exe</strong> (если ещё не установлен).</li>
+          <li>Откройте <strong>Autodesk Revit</strong> → вкладка <strong>Надстройки (Add-Ins)</strong> → нажмите кнопку <strong>Max -> Revit</strong>.</li>
+          <li>В правом верхнем углу окна нажмите на кнопку <strong>«Триал»</strong> → вставьте ваш ключ → нажмите <strong>«Активировать»</strong>. Плагин в 3ds Max разблокируется автоматически!</li>
+        </ol>
+      </div>
+
+      <p class="note">
+        Рекомендуем сохранить скриншот или записать ключ. Если возникнут вопросы или потребуется перенос на новый ПК — напишите на
+        <a href="mailto:maxtorevit.support@gmail.com">maxtorevit.support@gmail.com</a>.
+      </p>
+    </div>
+
+    <div id="stateError" class="hidden">
+      <h1 id="errTitle">Оплата не завершена</h1>
+      <p class="sub" id="errSub">Не удалось подтвердить статус платежа.</p>
+      <div class="err-box" id="errDetail"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="location.reload()">Проверить ещё раз</button>
+        <a class="btn" href="index.html">Вернуться на главную</a>
+      </div>
+      <p class="note" style="margin-top:16px;">
+        Если деньги списались, напишите на <a href="mailto:maxtorevit.support@gmail.com">maxtorevit.support@gmail.com</a> и укажите номер заказа — мы мгновенно проверим и вышлем ключ!
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://maxtorevit-license-server.mrsercing.workers.dev";
+    const params = new URLSearchParams(window.location.search);
+    const orderId = (params.get("order") || "").trim();
+    let currentKey = "";
+    let attempts = 0;
+
+    function show(id) {
+      ["stateLoading", "stateSuccess", "stateError"].forEach(x => {
+        document.getElementById(x).classList.toggle("hidden", x !== id);
+      });
+    }
+
+    function showError(title, sub, detail) {
+      document.getElementById("errTitle").textContent = title;
+      document.getElementById("errSub").textContent = sub;
+      document.getElementById("errDetail").textContent = detail;
+      show("stateError");
+    }
+
+    async function copyKey() {
+      if (!currentKey) return;
+      try {
+        await navigator.clipboard.writeText(currentKey);
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => { btn.textContent = "Скопировать ключ"; }, 2200);
+      } catch {
+        window.prompt("Скопируйте ваш ключ (Ctrl+C):", currentKey);
+      }
+    }
+
+    async function pollOrder() {
+      if (!orderId) {
+        showError("Заказ не найден", "В ссылке отсутствует номер заказа.", "Если вы уже оплатили заказ, напишите на maxtorevit.support@gmail.com и укажите ваш Email.");
+        return;
+      }
+
+      attempts++;
+      try {
+        const res = await fetch(`${API_BASE}/api/order-status?order=${encodeURIComponent(orderId)}`, { cache: "no-store" });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          showError("Заказ не найден", "Сервер не нашёл заказ с таким номером.", `Код: ${data.error || res.status} | Заказ: ${orderId}`);
+          return;
+        }
+
+        if (data.status === "succeeded" && data.licenseKey) {
+          currentKey = data.licenseKey;
+          document.getElementById("licKeyText").textContent = data.licenseKey;
+          document.getElementById("metaPlan").textContent = `${data.plan} (до ${data.maxDevices} ПК)`;
+          document.getElementById("metaEmail").textContent = data.email || "—";
+          document.getElementById("metaOrder").textContent = data.orderId.slice(0, 8).toUpperCase();
+          document.getElementById("metaAmount").textContent = `${parseInt(data.amount, 10)} ₽`;
+          show("stateSuccess");
+          return;
+        }
+
+        if (data.status === "canceled") {
+          showError("Платёж отменён", "Оплата была отменена в ЮKassa, деньги не списаны.", `Номер заказа: ${orderId}`);
+          return;
+        }
+
+        // Still pending
+        if (attempts < 25) {
+          document.getElementById("loadingMsg").textContent = `Ожидаем подтверждение банка... (попытка ${attempts})`;
+          setTimeout(pollOrder, 2000);
+        } else {
+          showError(
+            "Платёж ещё обрабатывается",
+            "Банк пока не прислал финальное подтверждение.",
+            `Номер заказа: ${orderId}. Подождите минуту и нажмите «Проверить ещё раз», либо напишите на maxtorevit.support@gmail.com.`
+          );
+        }
+      } catch (e) {
+        if (attempts < 4) {
+          setTimeout(pollOrder, 2000);
+        } else {
+          showError(
+            "Нет связи с сервером лицензий",
+            "Возможно, ваш провайдер ограничивает доступ к серверу лицензий.",
+            `Номер заказа: ${orderId}. Если оплата прошла, напишите этот номер и ваш Email на maxtorevit.support@gmail.com — мы сразу пришлём ключ!`
+          );
+        }
+      }
+    }
+
+    pollOrder();
+  </script>
+</body>
+</html>
