@@ -652,9 +652,14 @@
         </a>
       </div>
       <div class="hero-note"
-           data-ru="Триал без регистрации и привязки карты • Установщик MaxToRevit_Setup.exe (2.2 МБ)"
-           data-en="No account or credit card required • Single Windows installer MaxToRevit_Setup.exe (2.2 MB)">
-        Триал без регистрации и привязки карты • Установщик MaxToRevit_Setup.exe (2.2 МБ)
+           data-ru="Триал без регистрации и карты • <a href='downloads/MaxToRevit_Manual_v3.3.zip' download onclick='trackDownload()' style='color:#a9cbe8;text-decoration:underline'>ZIP для ручной установки (для офисных ПК без .exe)</a>"
+           data-en="No account or card required • <a href='downloads/MaxToRevit_Manual_v3.3.zip' download onclick='trackDownload()' style='color:#a9cbe8;text-decoration:underline'>Download ZIP for manual install (office PCs without .exe)</a>">
+        Триал без регистрации и карты • <a href="downloads/MaxToRevit_Manual_v3.3.zip" download onclick="trackDownload()" style="color:#a9cbe8;text-decoration:underline">ZIP для ручной установки (для офисных ПК без .exe)</a>
+      </div>
+      <div class="hero-note" style="margin-top:8px; font-size:12px; color:#7f8390;"
+           data-ru="Если Windows покажет окно SmartScreen («Неизвестный издатель») — нажмите «Подробнее» → «Выполнить в любом случае» или воспользуйтесь ручным ZIP."
+           data-en="If Windows shows a SmartScreen prompt ('Unknown publisher'), click 'More info' → 'Run anyway', or use the manual ZIP archive.">
+        Если Windows покажет окно SmartScreen («Неизвестный издатель») — нажмите «Подробнее» → «Выполнить в любом случае» или воспользуйтесь ручным ZIP.
       </div>
 
       <div class="demo-box">
@@ -948,7 +953,8 @@
             <li data-ru="Все функции PRO-версии без урезаний" data-en="All PRO features unlocked">Все функции PRO-версии без урезаний</li>
             <li data-ru="3ds Max 2020–2027 и Revit 2022–2027" data-en="3ds Max 2020–2027 &amp; Revit 2022–2027">3ds Max 2020–2027 и Revit 2022–2027</li>
           </ul>
-          <a class="btn" href="downloads/MaxToRevit_Setup_v3.3.exe" download onclick="trackDownload()" data-ru="Скачать установщик" data-en="Download Installer">Скачать установщик</a>
+          <a class="btn" href="downloads/MaxToRevit_Setup_v3.3.exe" download onclick="trackDownload()" data-ru="Скачать установщик (.exe)" data-en="Download Installer (.exe)">Скачать установщик (.exe)</a>
+          <a href="downloads/MaxToRevit_Manual_v3.3.zip" download onclick="trackDownload()" style="display:block;text-align:center;margin-top:10px;font-size:12.5px;color:#a9cbe8;" data-ru="или ZIP для ручной установки (200 КБ)" data-en="or manual ZIP archive (200 KB)">или ZIP для ручной установки (200 КБ)</a>
         </div>
 
         <div class="price-card featured">
@@ -989,6 +995,13 @@
         <h2>FAQ</h2>
       </div>
       <div class="faq">
+        <details>
+          <summary data-ru="Windows показывает «Система Windows защитила ваш компьютер» — это безопасно?" data-en="Windows shows 'Windows protected your PC' (SmartScreen) — is it safe?">Windows показывает «Система Windows защитила ваш компьютер» — это безопасно?</summary>
+          <p data-ru="Да, это стандартное предупреждение Windows SmartScreen для любого нового независимого установщика без платного корпоративного EV-сертификата Microsoft. Просто нажмите «Подробнее» → «Выполнить в любом случае». Если на рабочем компьютере запуск .exe запрещён сисадмином, скачайте <a href='downloads/MaxToRevit_Manual_v3.3.zip' download onclick='trackDownload()' style='color:#a9cbe8;text-decoration:underline'>ZIP для ручной установки</a> — внутри только файлы плагина (.addin, .dll и .mse) и простая инструкция на 30 секунд."
+             data-en="Yes — this is the standard Windows SmartScreen notice shown for any new indie installer without an expensive EV code-signing certificate. Just click 'More info' → 'Run anyway'. If your office PC blocks .exe files, download the <a href='downloads/MaxToRevit_Manual_v3.3.zip' download onclick='trackDownload()' style='color:#a9cbe8;text-decoration:underline'>manual ZIP archive</a> — it contains only the plugin files (.addin, .dll, .mse) and a 30-second guide.">
+            Да, это стандартное предупреждение Windows SmartScreen для любого нового независимого установщика без платного корпоративного EV-сертификата Microsoft. Просто нажмите «Подробнее» → «Выполнить в любом случае». Если на рабочем компьютере запуск .exe запрещён сисадмином, скачайте <a href="downloads/MaxToRevit_Manual_v3.3.zip" download onclick="trackDownload()" style="color:#a9cbe8;text-decoration:underline">ZIP для ручной установки</a> — внутри только файлы плагина (.addin, .dll и .mse) и простая инструкция на 30 секунд.
+          </p>
+        </details>
         <details>
           <summary data-ru="Какие версии 3ds Max и Revit поддерживаются?" data-en="Which versions of 3ds Max and Revit are supported?">Какие версии 3ds Max и Revit поддерживаются?</summary>
           <p data-ru="Поддерживаются Autodesk 3ds Max 2020–2027 и Autodesk Revit 2022–2027 (Windows 10 / 11, 64-bit). Установщик автоматически находит все установленные версии и ставит нужную сборку."
