@@ -666,6 +666,80 @@
       to   { width: 100%; }
     }
 
+    /* Interface Breakdown Section */
+    .ui-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .ui-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .ui-block.revit-block {
+      grid-template-columns: 1fr 480px;
+    }
+    .ui-shot {
+      background: #14161a;
+      border: 1px solid #3c404b;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .ui-shot:hover { border-color: #5b8cb8; transform: translateY(-2px); }
+    .ui-shot img { width: 100%; height: auto; display: block; }
+    .ui-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid #3c546b;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .ui-desc h3 { font-size: 22px; color: #fff; margin-bottom: 8px; }
+    .ui-desc p.ui-lead { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .ui-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ui-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #1d1f24;
+      border: 1px solid #2e3139;
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+    .ui-dot {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid #3c546b;
+      border-radius: 6px;
+      padding: 2px 7px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ui-list strong { display: block; color: #fff; font-size: 13.8px; margin-bottom: 2px; }
+    .ui-list span { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
     /* Lightbox */
     .lightbox {
       position: fixed;
@@ -690,10 +764,10 @@
 
     @media (max-width: 820px) {
       .nav-links { display: none; }
-      .steps, .features, .pricing, .footer-grid, .compare-grid { grid-template-columns: 1fr; }
+      .steps, .features, .pricing, .footer-grid, .compare-grid, .ui-block, .ui-block.revit-block { grid-template-columns: 1fr; }
       .compare-arrow { display: none; }
       .morph-steps { grid-template-columns: repeat(2, 1fr); }
-      .demo-box { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
+      .demo-box, .ui-block { padding: 20px; gap: 22px; }
       .reel-frame { max-width: 320px; margin: 0 auto; }
     }
   </style>
@@ -710,7 +784,7 @@
     <nav class="nav-links">
       <a href="#workflow" data-ru="Как работает" data-en="Workflow">Как работает</a>
       <a href="#gallery" data-ru="Примеры" data-en="Showcase">Примеры</a>
-      <a href="#features" data-ru="Возможности" data-en="Features">Возможности</a>
+      <a href="#interface" data-ru="Интерфейс" data-en="Interface">Интерфейс</a>
       <a href="#pricing" data-ru="Тарифы" data-en="Pricing">Тарифы</a>
       <a href="#faq">FAQ</a>
       <a href="#contacts" data-ru="Контакты" data-en="Contacts">Контакты</a>
@@ -1001,6 +1075,136 @@
             <strong>Полный контроль подачи:</strong> переключайте стиль граней в 1 клик, а 6 встроенных невидимых плоскостей позволяют сразу ставить размеры (DI) на плане этажа.
           </span>
           <span class="gal-hint" data-ru="🔍 Кликните для увеличения" data-en="🔍 Click to zoom">🔍 Кликните для увеличения</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="interface">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-ru="Понятный интерфейс в 3ds Max и Revit" data-en="Clean Interface in 3ds Max &amp; Revit">Понятный интерфейс в 3ds Max и Revit</h2>
+        <p data-ru="Все настройки переведены на русский и английский, логично разбиты по шагам и не требуют знаний программирования. Нажмите на скриншот для увеличения."
+           data-en="Bilingual RU / EN interface organized step by step — everything you need for daily BIM work with zero guesswork. Click any screenshot to zoom.">
+          Все настройки переведены на русский и английский, логично разбиты по шагам и не требуют знаний программирования. Нажмите на скриншот для увеличения.
+        </p>
+      </div>
+
+      <div class="ui-showcase">
+        <!-- 1. 3ds Max Window -->
+        <div class="ui-block">
+          <div class="ui-shot" onclick="openLightbox('assets/ui_3dsmax.png')">
+            <img src="assets/ui_3dsmax.png" alt="Интерфейс плагина MaxToRevit в 3ds Max" loading="lazy" />
+          </div>
+          <div class="ui-desc">
+            <span class="ui-tag">Autodesk 3ds Max</span>
+            <h3 data-ru="Окно экспорта в 3ds Max" data-en="3ds Max Export Window">Окно экспорта в 3ds Max</h3>
+            <p class="ui-lead"
+               data-ru="Готовит модели к переносу: сжимает полигоны, прячет внутренние треугольники, считывает цвета материалов и формирует очередь для Revit."
+               data-en="Prepares models for Revit: optimizes polycount, hides internal mesh edges, extracts material colors &amp; glass opacity, and queues families.">
+              Готовит модели к переносу: сжимает полигоны, прячет внутренние треугольники, считывает цвета материалов и формирует очередь для Revit.
+            </p>
+            <ul class="ui-list">
+              <li>
+                <span class="ui-dot">①</span>
+                <div>
+                  <strong data-ru="Очередь моделей, объединение и категории" data-en="Model queue, merge &amp; categories">Очередь моделей, объединение и категории</strong>
+                  <span data-ru="Кнопка «Из выделенного» добавляет 1 модель или сразу целый сет. Можно объединить разрозненные детали в 1 семейство, переименовать и сразу задать категорию Revit (Мебель, Свет, Сантехника и др.)."
+                        data-en="'From Selection' adds one model or an entire decor set. Merge loose parts into 1 family, rename items, and assign Revit categories upfront.">
+                    Кнопка «Из выделенного» добавляет 1 модель или сразу целый сет. Можно объединить разрозненные детали в 1 семейство, переименовать и сразу задать категорию Revit (Мебель, Свет, Сантехника и др.).
+                  </span>
+                </div>
+              </li>
+              <li>
+                <span class="ui-dot">②</span>
+                <div>
+                  <strong data-ru="Пресеты полигонажа + свой точный лимит" data-en="Polycount presets + custom limit">Пресеты полигонажа + свой точный лимит</strong>
+                  <span data-ru="Готовые кнопки 20k / 40k / 80k ★ / 150k / 100% (без сжатия) или ручной ввод нужного числа полигонов. Автонарезка Smart Chunking безопасно экспортирует даже сцены на 7 000 000 полигонов."
+                        data-en="One-click 20k / 40k / 80k ★ / 150k / 100% presets or any custom poly target. Smart Chunking safely exports even 7M-poly meshes.">
+                    Готовые кнопки 20k / 40k / 80k ★ / 150k / 100% (без сжатия) или ручной ввод нужного числа полигонов. Автонарезка Smart Chunking безопасно экспортирует даже сцены на 7 000 000 полигонов.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <span class="ui-dot">⚙</span>
+                <div>
+                  <strong data-ru="Гибкие дополнительные настройки" data-en="Fine-grained advanced controls">Гибкие дополнительные настройки</strong>
+                  <span data-ru="Пакетный префикс к именам, защита нормалей и швов (Keep Normals / Protect Borders), скрытие внутренних рёбер, разбивка по материалам с цветами текстур и стеклом, выбор точки вставки (по центру снизу) и установка кнопки [M->R] на панель 3ds Max."
+                        data-en="Batch name prefixes, Keep Normals / Protect Borders, automatic hidden triangulation edges, material color &amp; glass splitting, pivot placement (bottom center), and 1-click toolbar button setup.">
+                    Пакетный префикс к именам, защита нормалей и швов (Keep Normals / Protect Borders), скрытие внутренних рёбер, разбивка по материалам с цветами текстур и стеклом, выбор точки вставки (по центру снизу) и установка кнопки [M->R] на панель 3ds Max.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <span class="ui-dot">③</span>
+                <div>
+                  <strong data-ru="Пакетный экспорт в 1 клик + RU / EN" data-en="1-click batch export + RU / EN">Пакетный экспорт в 1 клик + RU / EN</strong>
+                  <span data-ru="Переключатель языка в шапке окна и одна кнопка, которая обрабатывает всю очередь с живым прогресс-баром."
+                        data-en="Instant language switcher in the header and a single button that processes the entire batch with live progress feedback.">
+                    Переключатель языка в шапке окна и одна кнопка, которая обрабатывает всю очередь с живым прогресс-баром.
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Revit Window -->
+        <div class="ui-block revit-block">
+          <div class="ui-desc">
+            <span class="ui-tag">Autodesk Revit</span>
+            <h3 data-ru="Менеджер пакетного импорта в Revit" data-en="Revit Batch Import Manager">Менеджер пакетного импорта в Revit</h3>
+            <p class="ui-lead"
+               data-ru="Подхватывает выгруженные из 3ds Max модели, собирает нативные семейства .RFA с материалами и автоматически загружает их в ваш открытый проект."
+               data-en="Picks up models exported from 3ds Max, builds native .RFA families with exact RGB materials, and loads them straight into your open Revit project.">
+              Подхватывает выгруженные из 3ds Max модели, собирает нативные семейства .RFA с материалами и автоматически загружает их в ваш открытый проект.
+            </p>
+            <ul class="ui-list">
+              <li>
+                <span class="ui-dot">01</span>
+                <div>
+                  <strong data-ru="Удобная таблица очереди и контроль габаритов" data-en="Clear batch queue with dimensions &amp; polycount">Удобная таблица очереди и контроль габаритов</strong>
+                  <span data-ru="Видно каждую модель: имя .rfa, категорию Revit (можно сменить прямо в таблице), число полигонов до/после, точные габариты в мм и статус. Можно также подгружать любые готовые DXF вручную."
+                        data-en="Shows every queued model: .rfa name, editable Revit category, before/after polycount, exact dimensions in mm, and status. Also accepts manual DXF files.">
+                    Видно каждую модель: имя .rfa, категорию Revit (можно сменить прямо в таблице), число полигонов до/после, точные габариты в мм и статус. Можно также подгружать любые готовые DXF вручную.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <span class="ui-dot">02</span>
+                <div>
+                  <strong data-ru="Цветной / Белый режим + Чёрные грани" data-en="Colored / White mode + Black contours">Цветной / Белый режим + Чёрные грани</strong>
+                  <span data-ru="Выбирайте точную цветопередачу из 3ds Max (включая прозрачное стекло) или чистую белую модель для строгих чертежей, плюс отдельной галочкой включайте или отключайте чёрные контуры."
+                        data-en="Choose accurate 24-bit colors from 3ds Max (including transparent glass) or pure white families for technical drawings, with an independent black contours toggle.">
+                    Выбирайте точную цветопередачу из 3ds Max (включая прозрачное стекло) или чистую белую модель для строгих чертежей, плюс отдельной галочкой включайте или отключайте чёрные контуры.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <span class="ui-dot">DI</span>
+                <div>
+                  <strong data-ru="Опорные плоскости для размеров (DI / AL)" data-en="Bounding-box Reference Planes (DI / AL)">Опорные плоскости для размеров (DI / AL)</strong>
+                  <span data-ru="Одна галочка добавляет 6 невидимых опорных плоскостей строго по габаритам каждого семейства — размеры и выравнивание в проекте работают мгновенно."
+                        data-en="A single checkbox builds 6 invisible bounding-box reference planes inside each family for effortless dimensioning and wall alignment.">
+                    Одна галочка добавляет 6 невидимых опорных плоскостей строго по габаритам каждого семейства — размеры и выравнивание в проекте работают мгновенно.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <span class="ui-dot">⚡</span>
+                <div>
+                  <strong data-ru="Автозагрузка в проект и чистота папки" data-en="Auto-load into project &amp; DXF cleanup">Автозагрузка в проект и чистота папки</strong>
+                  <span data-ru="Плагин сам создаёт .rfa, загружает их в открытый проект Revit (с синхронизацией материалов при обновлении) и по желанию удаляет временные DXF-файлы."
+                        data-en="Automatically creates .rfa files, loads them into your active Revit project (syncing updated materials), and optionally cleans up temporary DXF files.">
+                    Плагин сам создаёт .rfa, загружает их в открытый проект Revit (с синхронизацией материалов при обновлении) и по желанию удаляет временные DXF-файлы.
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="ui-shot" onclick="openLightbox('assets/ui_revit.png')">
+            <img src="assets/ui_revit.png" alt="Интерфейс менеджера импорта MaxToRevit в Autodesk Revit" loading="lazy" />
+          </div>
         </div>
       </div>
     </div>
