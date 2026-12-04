@@ -467,9 +467,131 @@
       margin-top: 12px;
     }
 
+    /* Gallery Showcase */
+    .gal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .gal-tab {
+      padding: 9px 16px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .gal-tab:hover { color: #fff; border-color: #555a66; }
+    .gal-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .gal-panel { display: none; }
+    .gal-panel.active { display: block; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      position: relative;
+    }
+    .compare-arrow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1c1d20;
+      border: 1px solid var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      z-index: 3;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .shot-card:hover { border-color: #5b8cb8; transform: translateY(-2px); }
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 960 / 760;
+      object-fit: cover;
+      display: block;
+    }
+    .shot-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
+    }
+    .shot-badge.dark { background: rgba(20, 22, 28, 0.82); color: #e6e7ec; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .shot-badge.light { background: rgba(24, 27, 34, 0.88); color: #fff; border: 1px solid rgba(76, 122, 163, 0.6); }
+    .gal-caption {
+      margin-top: 16px;
+      background: #1d1f24;
+      border: 1px solid #2e3139;
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: #cfd2dc;
+    }
+    .gal-caption strong { color: #fff; }
+    .gal-hint { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 14, 0.9);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      border: 1px solid #3c404b;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+    }
+
     @media (max-width: 820px) {
       .nav-links { display: none; }
-      .steps, .features, .pricing, .footer-grid { grid-template-columns: 1fr; }
+      .steps, .features, .pricing, .footer-grid, .compare-grid { grid-template-columns: 1fr; }
+      .compare-arrow { display: none; }
       .demo-box { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
       .reel-frame { max-width: 320px; margin: 0 auto; }
     }
@@ -486,6 +608,7 @@
     </a>
     <nav class="nav-links">
       <a href="#workflow" data-ru="Как работает" data-en="Workflow">Как работает</a>
+      <a href="#gallery" data-ru="Примеры" data-en="Showcase">Примеры</a>
       <a href="#features" data-ru="Возможности" data-en="Features">Возможности</a>
       <a href="#pricing" data-ru="Тарифы" data-en="Pricing">Тарифы</a>
       <a href="#faq">FAQ</a>
@@ -630,6 +753,120 @@
              data-en="Open '3ds Max Manager' in Revit, choose Colored or White mode — the add-in builds .rfa families and loads them into your active project.">
             Откройте «Менеджер 3ds Max» в Revit, выберите Цветной или Белый режим — плагин сам создаст .rfa и загрузит их в проект.
           </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-ru="Реальные модели: 3ds Max → Revit" data-en="Real Models: 3ds Max → Revit">Реальные модели: 3ds Max → Revit</h2>
+        <p data-ru="Сравнение исходной сцены в 3ds Max и готового семейства .RFA в Revit — без доработок вручную. Нажмите на любое фото для увеличения."
+           data-en="Direct comparison of source 3ds Max scenes and generated native .RFA families in Revit — zero manual cleanup. Click any image to zoom.">
+          Сравнение исходной сцены в 3ds Max и готового семейства .RFA в Revit — без доработок вручную. Нажмите на любое фото для увеличения.
+        </p>
+      </div>
+
+      <div class="gal-tabs" role="tablist">
+        <button type="button" class="gal-tab active" onclick="switchGallery('car', this)" data-ru="Прозрачное стекло (Авто)" data-en="Transparent Glass (Car)">Прозрачное стекло (Авто)</button>
+        <button type="button" class="gal-tab" onclick="switchGallery('plant', this)" data-ru="Сложная растительность" data-en="Complex Foliage">Сложная растительность</button>
+        <button type="button" class="gal-tab" onclick="switchGallery('sofa1', this)" data-ru="Диван с пледом" data-en="Sofa &amp; Blanket">Диван с пледом</button>
+        <button type="button" class="gal-tab" onclick="switchGallery('modes', this)" data-ru="Режимы графики и план DI" data-en="Graphic Modes &amp; 2D Plan">Режимы графики и план DI</button>
+      </div>
+
+      <!-- Tab 1: Car with transparent glass -->
+      <div class="gal-panel active" id="gal-car">
+        <div class="compare-grid">
+          <div class="shot-card" onclick="openLightbox('assets/gallery/car_max.jpg')">
+            <span class="shot-badge dark">3ds Max</span>
+            <img src="assets/gallery/car_max.jpg" alt="Porsche 911 in 3ds Max" loading="lazy" />
+          </div>
+          <div class="compare-arrow">→</div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/car_revit.jpg')">
+            <span class="shot-badge light" data-ru="Revit (.RFA) • Прозрачное стекло" data-en="Revit (.RFA) • Transparent Glass">Revit (.RFA) • Прозрачное стекло</span>
+            <img src="assets/gallery/car_revit.jpg" alt="Porsche 911 in Revit with transparent glass" loading="lazy" />
+          </div>
+        </div>
+        <div class="gal-caption">
+          <span data-ru="<strong>Поддержка прозрачных материалов:</strong> плагин автоматически распознаёт стекло и его прозрачность — в Revit сквозь лобовое и боковые стёкла виден салон и красные сиденья."
+                data-en="<strong>Automatic transparent materials:</strong> the plugin detects glass opacity automatically — the cabin and red interior seats remain visible right through the windshield in Revit.">
+            <strong>Поддержка прозрачных материалов:</strong> плагин автоматически распознаёт стекло и его прозрачность — в Revit сквозь лобовое и боковые стёкла виден салон и красные сиденья.
+          </span>
+          <span class="gal-hint" data-ru="🔍 Кликните для увеличения" data-en="🔍 Click to zoom">🔍 Кликните для увеличения</span>
+        </div>
+      </div>
+
+      <!-- Tab 2: Plant -->
+      <div class="gal-panel" id="gal-plant">
+        <div class="compare-grid">
+          <div class="shot-card" onclick="openLightbox('assets/gallery/plant_max.jpg')">
+            <span class="shot-badge dark">3ds Max</span>
+            <img src="assets/gallery/plant_max.jpg" alt="High-poly plant in 3ds Max" loading="lazy" />
+          </div>
+          <div class="compare-arrow">→</div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/plant_revit.jpg')">
+            <span class="shot-badge light" data-ru="Revit (.RFA) • Точные цвета и тень" data-en="Revit (.RFA) • True Colors &amp; Shadow">Revit (.RFA) • Точные цвета и тень</span>
+            <img src="assets/gallery/plant_revit.jpg" alt="Clean plant family in Revit" loading="lazy" />
+          </div>
+        </div>
+        <div class="gal-caption">
+          <span data-ru="<strong>Сложная растительность без зависаний:</strong> сотни отдельных листьев, точный оттенок зелени из текстур, чистое чёрное кашпо и естественная тень на виде."
+                data-en="<strong>Heavy foliage without lag:</strong> hundreds of individual leaves, accurate green tones extracted from textures, clean matte black planter, and natural shadows.">
+            <strong>Сложная растительность без зависаний:</strong> сотни отдельных листьев, точный оттенок зелени из текстур, чистое чёрное кашпо и естественная тень на виде.
+          </span>
+          <span class="gal-hint" data-ru="🔍 Кликните для увеличения" data-en="🔍 Click to zoom">🔍 Кликните для увеличения</span>
+        </div>
+      </div>
+
+      <!-- Tab 3: Designer Sofa with blanket -->
+      <div class="gal-panel" id="gal-sofa1">
+        <div class="compare-grid">
+          <div class="shot-card" onclick="openLightbox('assets/gallery/sofa1_max.jpg')">
+            <span class="shot-badge dark">3ds Max</span>
+            <img src="assets/gallery/sofa1_max.jpg" alt="Designer sofa with blanket in 3ds Max" loading="lazy" />
+          </div>
+          <div class="compare-arrow">→</div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/sofa1_revit.jpg')">
+            <span class="shot-badge light" data-ru="Revit (.RFA) • Чистый силуэт" data-en="Revit (.RFA) • Clean Silhouette">Revit (.RFA) • Чистый силуэт</span>
+            <img src="assets/gallery/sofa1_revit.jpg" alt="Clean designer sofa family in Revit" loading="lazy" />
+          </div>
+        </div>
+        <div class="gal-caption">
+          <span data-ru="<strong>Мягкая мебель и складки ткани:</strong> сложная драпировка пледа и подушки переносятся с чистой архитектурной графикой и аккуратными контурами."
+                data-en="<strong>Soft furniture &amp; fabric folds:</strong> intricate draped blankets and cushions transfer with clean architectural linework and zero mesh clutter.">
+            <strong>Мягкая мебель и складки ткани:</strong> сложная драпировка пледа и подушки переносятся с чистой архитектурной графикой и аккуратными контурами.
+          </span>
+          <span class="gal-hint" data-ru="🔍 Кликните для увеличения" data-en="🔍 Click to zoom">🔍 Кликните для увеличения</span>
+        </div>
+      </div>
+
+      <!-- Tab 4: Graphic modes + 2D Plan DI -->
+      <div class="gal-panel" id="gal-modes">
+        <div class="compare-grid">
+          <div class="shot-card" onclick="openLightbox('assets/gallery/sofa2_max.jpg')">
+            <span class="shot-badge dark" data-ru="3ds Max • 750 000 полигонов" data-en="3ds Max • 750,000 Polygons">3ds Max • 750 000 полигонов</span>
+            <img src="assets/gallery/sofa2_max.jpg" alt="Sectional sofa closeup in 3ds Max" loading="lazy" />
+          </div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/mode_edges.jpg')">
+            <span class="shot-badge light" data-ru="Revit • Чёрные грани (контуры)" data-en="Revit • Black Contours">Revit • Чёрные грани (контуры)</span>
+            <img src="assets/gallery/mode_edges.jpg" alt="Revit family with crisp black contours" loading="lazy" />
+          </div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/mode_noedges.jpg')">
+            <span class="shot-badge light" data-ru="Revit • Чистый режим без граней" data-en="Revit • Smooth No-Edges Mode">Revit • Чистый режим без граней</span>
+            <img src="assets/gallery/mode_noedges.jpg" alt="Revit family without black contours" loading="lazy" />
+          </div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/mode_plan_di.jpg')">
+            <span class="shot-badge light" data-ru="Revit • 2D-план + размеры DI" data-en="Revit • Clean 2D Plan &amp; DI Dimensions">Revit • 2D-план + размеры DI</span>
+            <img src="assets/gallery/mode_plan_di.jpg" alt="Clean 2D floor plan with DI dimensions in Revit" loading="lazy" />
+          </div>
+        </div>
+        <div class="gal-caption">
+          <span data-ru="<strong>Полный контроль подачи:</strong> переключайте стиль граней в 1 клик, а 6 встроенных невидимых плоскостей позволяют сразу ставить размеры (DI) на плане этажа."
+                data-en="<strong>Full presentation control:</strong> toggle contour styles in 1 click, while 6 built-in invisible reference planes let you snap DI dimensions instantly on floor plans.">
+            <strong>Полный контроль подачи:</strong> переключайте стиль граней в 1 клик, а 6 встроенных невидимых плоскостей позволяют сразу ставить размеры (DI) на плане этажа.
+          </span>
+          <span class="gal-hint" data-ru="🔍 Кликните для увеличения" data-en="🔍 Click to zoom">🔍 Кликните для увеличения</span>
         </div>
       </div>
     </div>
@@ -813,6 +1050,10 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="Preview" />
+</div>
+
 <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this) closeCheckout()">
   <div class="modal-box">
     <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Закрыть">&times;</button>
@@ -926,6 +1167,27 @@
       errEl.style.display = "block";
     }
   }
+
+  function switchGallery(id, btn) {
+    document.querySelectorAll(".gal-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".gal-tab").forEach(b => b.classList.remove("active"));
+    const panel = document.getElementById("gal-" + id);
+    if (panel) panel.classList.add("active");
+    if (btn) btn.classList.add("active");
+  }
+
+  function openLightbox(src) {
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightbox").classList.add("open");
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { closeLightbox(); closeCheckout(); }
+  });
 
   function toggleLang() {
     isRu = !isRu;
