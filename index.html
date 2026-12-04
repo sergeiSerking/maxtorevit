@@ -192,13 +192,14 @@
       font-weight: 500;
     }
     h1 {
-      font-size: clamp(30px, 4.6vw, 46px);
-      line-height: 1.15;
+      font-size: clamp(28px, 4.1vw, 44px);
+      line-height: 1.18;
       font-weight: 700;
       color: #fff;
-      max-width: 820px;
+      max-width: 920px;
       margin: 0 auto 18px;
       letter-spacing: -0.02em;
+      text-wrap: balance;
     }
     .hero p.lead {
       font-size: 17px;
@@ -243,6 +244,7 @@
       color: #fff;
       margin-bottom: 10px;
       letter-spacing: -0.01em;
+      text-wrap: balance;
     }
     .demo-info p.demo-lead {
       font-size: 14.5px;
@@ -566,6 +568,104 @@
     .gal-caption strong { color: #fff; }
     .gal-hint { font-size: 12px; color: var(--muted); white-space: nowrap; }
 
+    /* Auto-morphing 4-stage Spyder showcase */
+    .morph-stage {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .morph-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1040 / 874;
+      background: #14161a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .morph-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    .morph-layer.active { opacity: 1; }
+    .morph-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 4;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(18, 20, 26, 0.86);
+      color: #fff;
+      border: 1px solid rgba(91, 140, 184, 0.65);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+    .morph-poly-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(18, 20, 26, 0.84);
+      color: #a9cbe8;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .morph-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .morph-step {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 10px 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .morph-step:hover { color: #fff; border-color: #555a66; }
+    .morph-step.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .morph-step .ms-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      background: #6da7e0;
+    }
+    .morph-step.active .ms-bar {
+      animation: morphFill 2.8s linear forwards;
+    }
+    @keyframes morphFill {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
     /* Lightbox */
     .lightbox {
       position: fixed;
@@ -592,6 +692,7 @@
       .nav-links { display: none; }
       .steps, .features, .pricing, .footer-grid, .compare-grid { grid-template-columns: 1fr; }
       .compare-arrow { display: none; }
+      .morph-steps { grid-template-columns: repeat(2, 1fr); }
       .demo-box { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
       .reel-frame { max-width: 320px; margin: 0 auto; }
     }
@@ -630,9 +731,9 @@
         <span class="pill">Corona &amp; V-Ray</span>
         <span class="pill" data-ru="Windows 10 / 11" data-en="Windows 10 / 11">Windows 10 / 11</span>
       </div>
-      <h1 data-ru="Перенос тяжёлых моделей из 3ds Max в чистые семейства Revit за 2 клика"
-          data-en="Batch-convert heavy 3ds Max models into clean Revit families in 2 clicks">
-        Перенос тяжёлых моделей из 3ds Max в чистые семейства Revit за 2 клика
+      <h1 data-ru="Перенос тяжёлых моделей из 3ds&nbsp;Max в чистые семейства Revit за&nbsp;2&nbsp;клика"
+          data-en="Batch-convert heavy 3ds&nbsp;Max models into clean Revit families in&nbsp;2&nbsp;clicks">
+        Перенос тяжёлых моделей из 3ds&nbsp;Max в чистые семейства Revit за&nbsp;2&nbsp;клика
       </h1>
       <p class="lead"
          data-ru="Без чёрной сетки треугольников и искажений геометрии. С автоматическим переносом цветов из Corona / V-Ray и невидимыми опорными плоскостями для размеров (DI / AL)."
@@ -669,9 +770,9 @@
           </video>
         </div>
         <div class="demo-info">
-          <h3 data-ru="750 000 полигонов → чистое семейство за 2 клика"
-              data-en="750,000 polygons → clean Revit family in 2 clicks">
-            750 000 полигонов → чистое семейство за 2 клика
+          <h3 data-ru="1 000 000+ полигонов → чистое семейство за&nbsp;2&nbsp;клика"
+              data-en="1,000,000+ polygons → clean Revit family in&nbsp;2&nbsp;clicks">
+            1 000 000+ полигонов → чистое семейство за&nbsp;2&nbsp;клика
           </h3>
           <p class="demo-lead"
              data-ru="Реальный пример переноса модульного дивана и сета из 16 моделей декора из 3ds Max прямо в рабочий проект Revit."
@@ -683,9 +784,9 @@
               <span class="demo-num">01</span>
               <div>
                 <strong data-ru="Умная оптимизация полигонажа" data-en="Smart polycount optimization">Умная оптимизация полигонажа</strong>
-                <span data-ru="Пресеты 20k–100% + Smart Chunking — даже модели на 700k+ полигонов экспортируются без ошибок."
-                      data-en="20k–100% presets + Smart Chunking — even 700k+ poly models export cleanly without errors.">
-                  Пресеты 20k–100% + Smart Chunking — даже модели на 700k+ полигонов экспортируются без ошибок.
+                <span data-ru="Пресеты 20k–100% + Smart Chunking — даже модели на 1 000 000+ полигонов экспортируются без ошибок."
+                      data-en="20k–100% presets + Smart Chunking — even 1,000,000+ poly models export cleanly without errors.">
+                  Пресеты 20k–100% + Smart Chunking — даже модели на 1 000 000+ полигонов экспортируются без ошибок.
                 </span>
               </div>
             </li>
@@ -774,14 +875,42 @@
       </div>
 
       <div class="gal-tabs" role="tablist">
-        <button type="button" class="gal-tab active" onclick="switchGallery('car', this)" data-ru="Прозрачное стекло (Авто)" data-en="Transparent Glass (Car)">Прозрачное стекло (Авто)</button>
+        <button type="button" class="gal-tab active" onclick="switchGallery('spyder', this)" data-ru="7 000 000 полигонов (Анимация)" data-en="7,000,000 Polygons (Live Morph)">7 000 000 полигонов (Анимация)</button>
+        <button type="button" class="gal-tab" onclick="switchGallery('car', this)" data-ru="Прозрачное стекло (Авто)" data-en="Transparent Glass (Car)">Прозрачное стекло (Авто)</button>
         <button type="button" class="gal-tab" onclick="switchGallery('plant', this)" data-ru="Сложная растительность" data-en="Complex Foliage">Сложная растительность</button>
         <button type="button" class="gal-tab" onclick="switchGallery('sofa1', this)" data-ru="Диван с пледом" data-en="Sofa &amp; Blanket">Диван с пледом</button>
         <button type="button" class="gal-tab" onclick="switchGallery('modes', this)" data-ru="Режимы графики и план DI" data-en="Graphic Modes &amp; 2D Plan">Режимы графики и план DI</button>
       </div>
 
+      <!-- Tab 0 (Default): 7M-poly Porsche Spyder RS 4-stage auto-dissolve animation -->
+      <div class="gal-panel active" id="gal-spyder">
+        <div class="morph-stage">
+          <div class="morph-viewport" id="spyderViewport" onclick="openCurrentSpyder()">
+            <span class="morph-badge" id="spyderBadge">01 · Исходник 3ds Max</span>
+            <span class="morph-poly-tag" data-ru="7 000 000 полигонов" data-en="7,000,000 polygons">7 000 000 полигонов</span>
+            <img class="morph-layer active" src="assets/gallery/spyder_1_max.jpg" alt="Porsche 718 Spyder RS 7M polygons in 3ds Max" />
+            <img class="morph-layer" src="assets/gallery/spyder_2_lines.jpg" alt="Porsche 718 Spyder RS in Revit Hidden Line mode" />
+            <img class="morph-layer" src="assets/gallery/spyder_3_consistent.jpg" alt="Porsche 718 Spyder RS in Revit Consistent Colors mode" />
+            <img class="morph-layer" src="assets/gallery/spyder_4_shaded.jpg" alt="Porsche 718 Spyder RS in Revit Shaded mode" />
+          </div>
+          <div class="morph-steps" id="spyderSteps">
+            <button type="button" class="morph-step active" onclick="setSpyderStep(0, true)" data-ru="1. 3ds Max<span class='ms-bar'></span>" data-en="1. 3ds Max<span class='ms-bar'></span>">1. 3ds Max<span class="ms-bar"></span></button>
+            <button type="button" class="morph-step" onclick="setSpyderStep(1, true)" data-ru="2. Revit: Линии<span class='ms-bar'></span>" data-en="2. Revit: Hidden Line<span class='ms-bar'></span>">2. Revit: Линии<span class="ms-bar"></span></button>
+            <button type="button" class="morph-step" onclick="setSpyderStep(2, true)" data-ru="3. Revit: Заливка<span class='ms-bar'></span>" data-en="3. Revit: Consistent<span class='ms-bar'></span>">3. Revit: Заливка<span class="ms-bar"></span></button>
+            <button type="button" class="morph-step" onclick="setSpyderStep(3, true)" data-ru="4. Revit: Тонирование<span class='ms-bar'></span>" data-en="4. Revit: Shaded<span class='ms-bar'></span>">4. Revit: Тонирование<span class="ms-bar"></span></button>
+          </div>
+        </div>
+        <div class="gal-caption">
+          <span data-ru="<strong>Стресс-тест на 7 000 000 полигонов (Porsche 718 Spyder RS):</strong> чистейшие скрытые линии (читается даже шильдик Spyder RS и спицы), прозрачное стекло, салон и точные оттенки в любом стиле отображения Revit."
+                data-en="<strong>7,000,000-polygon stress test (Porsche 718 Spyder RS):</strong> razor-sharp hidden lines (even the Spyder RS badge and spokes stay crisp), transparent glass, visible cabin, and accurate colors across every Revit visual style.">
+            <strong>Стресс-тест на 7 000 000 полигонов (Porsche 718 Spyder RS):</strong> чистейшие скрытые линии (читается даже шильдик Spyder RS и спицы), прозрачное стекло, салон и точные оттенки в любом стиле отображения Revit.
+          </span>
+          <span class="gal-hint" data-ru="🔍 Кликните по авто для увеличения" data-en="🔍 Click car to zoom">🔍 Кликните по авто для увеличения</span>
+        </div>
+      </div>
+
       <!-- Tab 1: Car with transparent glass -->
-      <div class="gal-panel active" id="gal-car">
+      <div class="gal-panel" id="gal-car">
         <div class="compare-grid">
           <div class="shot-card" onclick="openLightbox('assets/gallery/car_max.jpg')">
             <span class="shot-badge dark">3ds Max</span>
@@ -1189,6 +1318,61 @@
     if (btn) btn.classList.add("active");
   }
 
+  // Spyder 4-stage auto-dissolve animation
+  const SPYDER_LABELS_RU = [
+    "01 · Исходник 3ds Max",
+    "02 · Revit — Скрытые линии",
+    "03 · Revit — Режим заливки",
+    "04 · Revit — Режим тонирования"
+  ];
+  const SPYDER_LABELS_EN = [
+    "01 · 3ds Max Source",
+    "02 · Revit — Hidden Line",
+    "03 · Revit — Consistent Colors",
+    "04 · Revit — Shaded Mode"
+  ];
+  const SPYDER_SRCS = [
+    "assets/gallery/spyder_1_max.jpg",
+    "assets/gallery/spyder_2_lines.jpg",
+    "assets/gallery/spyder_3_consistent.jpg",
+    "assets/gallery/spyder_4_shaded.jpg"
+  ];
+  let spyderIdx = 0;
+  let spyderTimer = null;
+
+  function setSpyderStep(idx, restartTimer) {
+    spyderIdx = idx % 4;
+    const layers = document.querySelectorAll("#spyderViewport .morph-layer");
+    const steps = document.querySelectorAll("#spyderSteps .morph-step");
+    layers.forEach((img, i) => img.classList.toggle("active", i === spyderIdx));
+    steps.forEach((btn, i) => {
+      btn.classList.remove("active");
+      if (i === spyderIdx) {
+        void btn.offsetWidth; // restart progress bar animation cleanly
+        btn.classList.add("active");
+      }
+    });
+    const badge = document.getElementById("spyderBadge");
+    if (badge) badge.textContent = isRu ? SPYDER_LABELS_RU[spyderIdx] : SPYDER_LABELS_EN[spyderIdx];
+    if (restartTimer) startSpyderLoop();
+  }
+
+  function startSpyderLoop() {
+    if (spyderTimer) clearInterval(spyderTimer);
+    spyderTimer = setInterval(() => {
+      const panel = document.getElementById("gal-spyder");
+      if (panel && panel.classList.contains("active") && !document.getElementById("lightbox").classList.contains("open")) {
+        setSpyderStep((spyderIdx + 1) % 4, false);
+      }
+    }, 2800);
+  }
+
+  function openCurrentSpyder() {
+    openLightbox(SPYDER_SRCS[spyderIdx]);
+  }
+
+  startSpyderLoop();
+
   function openLightbox(src) {
     document.getElementById("lightboxImg").src = src;
     document.getElementById("lightbox").classList.add("open");
@@ -1209,6 +1393,8 @@
     document.querySelectorAll('[data-ru][data-en]').forEach(el => {
       el.innerHTML = isRu ? el.getAttribute('data-ru') : el.getAttribute('data-en');
     });
+    const badge = document.getElementById("spyderBadge");
+    if (badge) badge.textContent = isRu ? SPYDER_LABELS_RU[spyderIdx] : SPYDER_LABELS_EN[spyderIdx];
   }
 </script>
 </body>
