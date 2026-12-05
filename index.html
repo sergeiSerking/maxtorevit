@@ -209,6 +209,18 @@
     }
     .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 14px; }
     .hero-note { font-size: 13px; color: var(--muted); }
+    .mobile-save-box {
+      display: none;
+      margin: 18px auto 0;
+      max-width: 420px;
+      background: #232833;
+      border: 1px solid #3c546b;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .mobile-save-box p { font-size: 13px; color: #d5dae5; margin-bottom: 10px; line-height: 1.45; }
+    .mobile-save-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
     .demo-box {
       margin: 44px auto 0;
@@ -764,6 +776,7 @@
 
     @media (max-width: 820px) {
       .nav-links { display: none; }
+      .mobile-save-box { display: block; }
       .steps, .features, .pricing, .footer-grid, .compare-grid, .demo-box, .ui-block, .ui-block.revit-block { grid-template-columns: 1fr; }
       .demo-info, .ui-desc, .ui-shot { min-width: 0; }
       .compare-arrow { display: none; }
@@ -828,14 +841,20 @@
         </a>
       </div>
       <div class="hero-note"
-           data-ru="Триал без регистрации и карты • <a href='downloads/MaxToRevit_Manual_v3.3.zip' download onclick='trackDownload()' style='color:#a9cbe8;text-decoration:underline'>ZIP для ручной установки (для офисных ПК без .exe)</a>"
-           data-en="No account or card required • <a href='downloads/MaxToRevit_Manual_v3.3.zip' download onclick='trackDownload()' style='color:#a9cbe8;text-decoration:underline'>Download ZIP for manual install (office PCs without .exe)</a>">
-        Триал без регистрации и карты • <a href="downloads/MaxToRevit_Manual_v3.3.zip" download onclick="trackDownload()" style="color:#a9cbe8;text-decoration:underline">ZIP для ручной установки (для офисных ПК без .exe)</a>
+           data-ru="Триал без регистрации и карты • <a href='downloads/MaxToRevit_Manual_v3.3.zip' download onclick='trackDownload()' style='color:#a9cbe8;text-decoration:underline'>ZIP без .exe (для офисных ПК)</a> • <a href='https://t.me/pancakeARCH' target='_blank' rel='noopener' style='color:#a9cbe8;text-decoration:underline'>Telegram-канал автора @pancakeARCH</a>"
+           data-en="No account or card required • <a href='downloads/MaxToRevit_Manual_v3.3.zip' download onclick='trackDownload()' style='color:#a9cbe8;text-decoration:underline'>Manual ZIP (office PCs)</a> • <a href='https://t.me/pancakeARCH' target='_blank' rel='noopener' style='color:#a9cbe8;text-decoration:underline'>Author Telegram @pancakeARCH</a>">
+        Триал без регистрации и карты • <a href="downloads/MaxToRevit_Manual_v3.3.zip" download onclick="trackDownload()" style="color:#a9cbe8;text-decoration:underline">ZIP без .exe (для офисных ПК)</a> • <a href="https://t.me/pancakeARCH" target="_blank" rel="noopener" style="color:#a9cbe8;text-decoration:underline">Telegram-канал автора @pancakeARCH</a>
       </div>
-      <div class="hero-note" style="margin-top:8px; font-size:12px; color:#7f8390;"
-           data-ru="Если Windows покажет окно SmartScreen («Неизвестный издатель») — нажмите «Подробнее» → «Выполнить в любом случае» или воспользуйтесь ручным ZIP."
-           data-en="If Windows shows a SmartScreen prompt ('Unknown publisher'), click 'More info' → 'Run anyway', or use the manual ZIP archive.">
-        Если Windows покажет окно SmartScreen («Неизвестный издатель») — нажмите «Подробнее» → «Выполнить в любом случае» или воспользуйтесь ручным ZIP.
+
+      <div class="mobile-save-box">
+        <p data-ru="Открыли с телефона? Перейдите в канал автора, чтобы не потерять плагин до рабочего ПК и следить за обновлениями:"
+           data-en="Browsing on mobile? Follow the author's Telegram channel so you don't lose the download link when back at your PC:">
+          Открыли с телефона? Перейдите в канал автора, чтобы не потерять плагин до рабочего ПК и следить за обновлениями:
+        </p>
+        <div class="mobile-save-actions">
+          <a class="btn btn-primary btn-sm" href="https://t.me/pancakeARCH" target="_blank" rel="noopener">Telegram @pancakeARCH</a>
+          <button type="button" class="btn btn-sm" id="copySiteBtn" onclick="copySiteLink()" data-ru="Скопировать ссылку для ПК" data-en="Copy link for PC">Скопировать ссылку для ПК</button>
+        </div>
       </div>
 
       <div class="demo-box">
@@ -950,15 +969,38 @@
       </div>
 
       <div class="gal-tabs" role="tablist">
-        <button type="button" class="gal-tab active" onclick="switchGallery('spyder', this)" data-ru="7 000 000 полигонов (Анимация)" data-en="7,000,000 Polygons (Live Morph)">7 000 000 полигонов (Анимация)</button>
+        <button type="button" class="gal-tab active" onclick="switchGallery('bedroom', this)" data-ru="Интерьер спальни (2 мин)" data-en="Bedroom Interior (2 min)">Интерьер спальни (2 мин)</button>
+        <button type="button" class="gal-tab" onclick="switchGallery('spyder', this)" data-ru="7 000 000 полигонов (Анимация)" data-en="7,000,000 Polygons (Live Morph)">7 000 000 полигонов (Анимация)</button>
         <button type="button" class="gal-tab" onclick="switchGallery('car', this)" data-ru="Прозрачное стекло (Авто)" data-en="Transparent Glass (Car)">Прозрачное стекло (Авто)</button>
         <button type="button" class="gal-tab" onclick="switchGallery('plant', this)" data-ru="Сложная растительность" data-en="Complex Foliage">Сложная растительность</button>
         <button type="button" class="gal-tab" onclick="switchGallery('sofa1', this)" data-ru="Диван с пледом" data-en="Sofa &amp; Blanket">Диван с пледом</button>
         <button type="button" class="gal-tab" onclick="switchGallery('modes', this)" data-ru="Режимы графики и план DI" data-en="Graphic Modes &amp; 2D Plan">Режимы графики и план DI</button>
       </div>
 
-      <!-- Tab 0 (Default): 7M-poly Porsche Spyder RS 4-stage auto-dissolve animation -->
-      <div class="gal-panel active" id="gal-spyder">
+      <!-- Tab 0 (Default): Full Bedroom Interior 3ds Max -> Revit -->
+      <div class="gal-panel active" id="gal-bedroom">
+        <div class="compare-grid">
+          <div class="shot-card" onclick="openLightbox('assets/gallery/bedroom_max.jpg')">
+            <span class="shot-badge dark">3ds Max</span>
+            <img src="assets/gallery/bedroom_max.jpg" alt="Спальня в 3ds Max" loading="lazy" />
+          </div>
+          <div class="compare-arrow">→</div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/bedroom_revit.jpg')">
+            <span class="shot-badge light" data-ru="Revit (.RFA) • Вся мебель за 2 минуты" data-en="Revit (.RFA) • Full Room in 2 Minutes">Revit (.RFA) • Вся мебель за 2 минуты</span>
+            <img src="assets/gallery/bedroom_revit.jpg" alt="Та же спальня в Revit с чистой графикой" loading="lazy" />
+          </div>
+        </div>
+        <div class="gal-caption">
+          <span data-ru="<strong>Реальный проект спальни за 2 минуты:</strong> кровать со складками и пледом с бахромой, пуфы, терракотовое кресло, столик с вазой, светильник и книги переехали одной пачкой без чёрных треугольников."
+                data-en="<strong>Real bedroom interior in 2 minutes:</strong> draped bed &amp; blanket, ottomans, terracotta armchair, side table with vase, pendant light, and books transferred in one batch with zero triangulation.">
+            <strong>Реальный проект спальни за 2 минуты:</strong> кровать со складками и пледом с бахромой, пуфы, терракотовое кресло, столик с вазой, светильник и книги переехали одной пачкой без чёрных треугольников.
+          </span>
+          <span class="gal-hint" data-ru="🔍 Кликните для увеличения" data-en="🔍 Click to zoom">🔍 Кликните для увеличения</span>
+        </div>
+      </div>
+
+      <!-- Tab 1: 7M-poly Porsche Spyder RS 4-stage auto-dissolve animation -->
+      <div class="gal-panel" id="gal-spyder">
         <div class="morph-stage">
           <div class="morph-viewport" id="spyderViewport" onclick="openCurrentSpyder()">
             <span class="morph-badge" id="spyderBadge">01 · Исходник 3ds Max</span>
@@ -1388,6 +1430,7 @@
         <h4 data-ru="Контакты и реквизиты" data-en="Contacts &amp; Seller Info">Контакты и реквизиты</h4>
         <p>Самозанятый (НПД): Клечковский Сергей Даниилович</p>
         <p>ИНН: 780639828006</p>
+        <p>Telegram-канал (обновления): <a href="https://t.me/pancakeARCH" target="_blank" rel="noopener" style="display:inline">@pancakeARCH</a></p>
         <p>Email: <a href="mailto:maxtorevit.support@gmail.com" style="display:inline">maxtorevit.support@gmail.com</a></p>
       </div>
     </div>
@@ -1512,6 +1555,18 @@
       btn.textContent = "Перейти к оплате в ЮKassa";
       errEl.innerHTML = "Не удалось соединиться с платёжным сервером. Попробуйте ещё раз или напишите на <a href='mailto:maxtorevit.support@gmail.com' style='color:#fff'>maxtorevit.support@gmail.com</a>.";
       errEl.style.display = "block";
+    }
+  }
+
+  function copySiteLink() {
+    const url = "https://sergeiserking.github.io/maxtorevit/";
+    const btn = document.getElementById("copySiteBtn");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        if (btn) { btn.textContent = isRu ? "Ссылка скопирована ✓" : "Link copied ✓"; setTimeout(() => { btn.textContent = isRu ? "Скопировать ссылку для ПК" : "Copy link for PC"; }, 2200); }
+      }).catch(() => window.prompt("URL:", url));
+    } else {
+      window.prompt("URL:", url);
     }
   }
 
