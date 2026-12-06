@@ -697,6 +697,12 @@
     .ui-block.revit-block {
       grid-template-columns: 1fr 480px;
     }
+    .ui-block.size-block {
+      grid-template-columns: minmax(320px, 460px) 1fr;
+    }
+    .ui-shot.size-shot {
+      background: #191919;
+    }
     .ui-shot {
       background: #14161a;
       border: 1px solid #3c404b;
@@ -777,7 +783,7 @@
     @media (max-width: 820px) {
       .nav-links { display: none; }
       .mobile-save-box { display: block; }
-      .steps, .features, .pricing, .footer-grid, .compare-grid, .demo-box, .ui-block, .ui-block.revit-block { grid-template-columns: 1fr; }
+      .steps, .features, .pricing, .footer-grid, .compare-grid, .demo-box, .ui-block, .ui-block.revit-block, .ui-block.size-block { grid-template-columns: 1fr; }
       .demo-info, .ui-desc, .ui-shot { min-width: 0; }
       .compare-arrow { display: none; }
       .morph-steps { grid-template-columns: repeat(2, 1fr); }
@@ -1249,6 +1255,61 @@
             <img src="assets/ui_revit.png" alt="Интерфейс менеджера импорта MaxToRevit в Autodesk Revit" loading="lazy" />
           </div>
         </div>
+
+        <!-- 3. RFA File Size vs Polycount Benchmark (RU / EN auto-switch) -->
+        <div class="ui-block size-block" id="rfa-size">
+          <div class="ui-shot size-shot" onclick="openLangLightbox('rfaSizeImg')">
+            <img id="rfaSizeImg"
+                 src="assets/rfa_size_ru.png"
+                 data-src-ru="assets/rfa_size_ru.png"
+                 data-src-en="assets/rfa_size_en.png"
+                 data-alt-ru="Зависимость размера файла .RFA от количества полигонов модели (кровать от 20k до 1,64M полигонов)"
+                 data-alt-en="Revit .RFA family file size by polygon count (bed from 20k to 1.64M polygons)"
+                 alt="Зависимость размера файла .RFA от количества полигонов модели (кровать от 20k до 1,64M полигонов)"
+                 loading="lazy" />
+          </div>
+          <div class="ui-desc">
+            <span class="ui-tag" data-ru="Вес файлов .RFA" data-en=".RFA File Size Benchmark">Вес файлов .RFA</span>
+            <h3 data-ru="Размер .RFA зависит от выбранного полигонажа" data-en="Predictable .RFA File Size by Polycount">Размер .RFA зависит от выбранного полигонажа</h3>
+            <p class="ui-lead"
+               data-ru="Одна и та же кровать на 1 640 000 полигонов из 3ds Max, экспортированная в разных пресетах детализации — вы сами контролируете вес проекта Revit:"
+               data-en="The exact same 1,640,000-polygon 3ds Max bed exported across each quality preset — you stay in full control of your Revit project weight:">
+              Одна и та же кровать на 1 640 000 полигонов из 3ds Max, экспортированная в разных пресетах детализации — вы сами контролируете вес проекта Revit:
+            </p>
+            <ul class="ui-list">
+              <li>
+                <span class="ui-dot">80k ★</span>
+                <div>
+                  <strong data-ru="Оптимум: ~2,1 МБ (в 15× легче 100%)" data-en="Sweet spot: ~2.1 MB (15× lighter than 100%)">Оптимум: ~2,1 МБ (в 15× легче 100%)</strong>
+                  <span data-ru="Сохраняет плавные складки ткани и точный силуэт мебели, не утяжеляя рабочий проект Revit."
+                        data-en="Preserves smooth fabric folds and accurate furniture silhouettes without slowing down your Revit project.">
+                    Сохраняет плавные складки ткани и точный силуэт мебели, не утяжеляя рабочий проект Revit.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <span class="ui-dot">20k–40k</span>
+                <div>
+                  <strong data-ru="Минимум веса: ~1,8 МБ" data-en="Ultra-light: ~1.8 MB">Минимум веса: ~1,8 МБ</strong>
+                  <span data-ru="Отлично подходит для типовых этажей, массовой расстановки и крупных объектов."
+                        data-en="Ideal for typical floors, multi-unit projects, and dense interior layouts.">
+                    Отлично подходит для типовых этажей, массовой расстановки и крупных объектов.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <span class="ui-dot">150k / 100%</span>
+                <div>
+                  <strong data-ru="3,7–32 МБ — максимум деталей без сжатия" data-en="3.7–32 MB — maximum detail &amp; uncompressed 100%">3,7–32 МБ — максимум деталей без сжатия</strong>
+                  <span data-ru="Для акцентной мебели, крупных планов и сложного декора, когда важно сохранить каждый полигон исходника."
+                        data-en="For hero furniture, close-up views, and intricate decor when you want every original polygon preserved.">
+                    Для акцентной мебели, крупных планов и сложного декора, когда важно сохранить каждый полигон исходника.
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1638,6 +1699,11 @@
     document.getElementById("lightbox").classList.add("open");
   }
 
+  function openLangLightbox(imgId) {
+    const el = document.getElementById(imgId);
+    if (el) openLightbox(el.getAttribute("src"));
+  }
+
   function closeLightbox() {
     document.getElementById("lightbox").classList.remove("open");
   }
@@ -1652,6 +1718,11 @@
     document.documentElement.lang = isRu ? 'ru' : 'en';
     document.querySelectorAll('[data-ru][data-en]').forEach(el => {
       el.innerHTML = isRu ? el.getAttribute('data-ru') : el.getAttribute('data-en');
+    });
+    document.querySelectorAll('img[data-src-ru][data-src-en]').forEach(img => {
+      img.src = isRu ? img.getAttribute('data-src-ru') : img.getAttribute('data-src-en');
+      const alt = isRu ? img.getAttribute('data-alt-ru') : img.getAttribute('data-alt-en');
+      if (alt) img.alt = alt;
     });
     const badge = document.getElementById("spyderBadge");
     if (badge) badge.textContent = isRu ? SPYDER_LABELS_RU[spyderIdx] : SPYDER_LABELS_EN[spyderIdx];
