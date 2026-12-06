@@ -975,16 +975,45 @@
       </div>
 
       <div class="gal-tabs" role="tablist">
-        <button type="button" class="gal-tab active" onclick="switchGallery('bedroom', this)" data-ru="Интерьер спальни (2 мин)" data-en="Bedroom Interior (2 min)">Интерьер спальни (2 мин)</button>
+        <button type="button" class="gal-tab active" onclick="switchGallery('modes', this)" data-ru="Режимы графики и план DI" data-en="Graphic Modes &amp; 2D Plan">Режимы графики и план DI</button>
+        <button type="button" class="gal-tab" onclick="switchGallery('bedroom', this)" data-ru="Интерьер спальни (2 мин)" data-en="Bedroom Interior (2 min)">Интерьер спальни (2 мин)</button>
         <button type="button" class="gal-tab" onclick="switchGallery('spyder', this)" data-ru="7 000 000 полигонов (Анимация)" data-en="7,000,000 Polygons (Live Morph)">7 000 000 полигонов (Анимация)</button>
         <button type="button" class="gal-tab" onclick="switchGallery('car', this)" data-ru="Прозрачное стекло (Авто)" data-en="Transparent Glass (Car)">Прозрачное стекло (Авто)</button>
         <button type="button" class="gal-tab" onclick="switchGallery('plant', this)" data-ru="Сложная растительность" data-en="Complex Foliage">Сложная растительность</button>
         <button type="button" class="gal-tab" onclick="switchGallery('sofa1', this)" data-ru="Диван с пледом" data-en="Sofa &amp; Blanket">Диван с пледом</button>
-        <button type="button" class="gal-tab" onclick="switchGallery('modes', this)" data-ru="Режимы графики и план DI" data-en="Graphic Modes &amp; 2D Plan">Режимы графики и план DI</button>
       </div>
 
-      <!-- Tab 0 (Default): Full Bedroom Interior 3ds Max -> Revit -->
-      <div class="gal-panel active" id="gal-bedroom">
+      <!-- Tab 0 (Default): Graphic modes + 2D Plan DI -->
+      <div class="gal-panel active" id="gal-modes">
+        <div class="compare-grid">
+          <div class="shot-card" onclick="openLightbox('assets/gallery/sofa2_max.jpg')">
+            <span class="shot-badge dark" data-ru="3ds Max • 1 500 000 полигонов" data-en="3ds Max • 1,500,000 Polygons">3ds Max • 1 500 000 полигонов</span>
+            <img src="assets/gallery/sofa2_max.jpg" alt="Sectional sofa closeup in 3ds Max" loading="lazy" />
+          </div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/mode_edges.jpg')">
+            <span class="shot-badge light" data-ru="Revit • Чёрные грани (контуры)" data-en="Revit • Black Contours">Revit • Чёрные грани (контуры)</span>
+            <img src="assets/gallery/mode_edges.jpg" alt="Revit family with crisp black contours" loading="lazy" />
+          </div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/mode_noedges.jpg')">
+            <span class="shot-badge light" data-ru="Revit • Чистый режим без граней" data-en="Revit • Smooth No-Edges Mode">Revit • Чистый режим без граней</span>
+            <img src="assets/gallery/mode_noedges.jpg" alt="Revit family without black contours" loading="lazy" />
+          </div>
+          <div class="shot-card" onclick="openLightbox('assets/gallery/mode_plan_di.jpg')">
+            <span class="shot-badge light" data-ru="Revit • 2D-план + размеры DI" data-en="Revit • Clean 2D Plan &amp; DI Dimensions">Revit • 2D-план + размеры DI</span>
+            <img src="assets/gallery/mode_plan_di.jpg" alt="Clean 2D floor plan with DI dimensions in Revit" loading="lazy" />
+          </div>
+        </div>
+        <div class="gal-caption">
+          <span data-ru="<strong>Полный контроль подачи:</strong> переключайте стиль граней в 1 клик, а 6 встроенных невидимых плоскостей позволяют сразу ставить размеры (DI) на плане этажа."
+                data-en="<strong>Full presentation control:</strong> toggle contour styles in 1 click, while 6 built-in invisible reference planes let you snap DI dimensions instantly on floor plans.">
+            <strong>Полный контроль подачи:</strong> переключайте стиль граней в 1 клик, а 6 встроенных невидимых плоскостей позволяют сразу ставить размеры (DI) на плане этажа.
+          </span>
+          <span class="gal-hint" data-ru="🔍 Кликните для увеличения" data-en="🔍 Click to zoom">🔍 Кликните для увеличения</span>
+        </div>
+      </div>
+
+      <!-- Tab 1: Full Bedroom Interior 3ds Max -> Revit -->
+      <div class="gal-panel" id="gal-bedroom">
         <div class="compare-grid">
           <div class="shot-card" onclick="openLightbox('assets/gallery/bedroom_max.jpg')">
             <span class="shot-badge dark">3ds Max</span>
@@ -1093,35 +1122,6 @@
           <span data-ru="<strong>Мягкая мебель и складки ткани:</strong> сложная драпировка пледа и подушки переносятся с чистой архитектурной графикой и аккуратными контурами."
                 data-en="<strong>Soft furniture &amp; fabric folds:</strong> intricate draped blankets and cushions transfer with clean architectural linework and zero mesh clutter.">
             <strong>Мягкая мебель и складки ткани:</strong> сложная драпировка пледа и подушки переносятся с чистой архитектурной графикой и аккуратными контурами.
-          </span>
-          <span class="gal-hint" data-ru="🔍 Кликните для увеличения" data-en="🔍 Click to zoom">🔍 Кликните для увеличения</span>
-        </div>
-      </div>
-
-      <!-- Tab 4: Graphic modes + 2D Plan DI -->
-      <div class="gal-panel" id="gal-modes">
-        <div class="compare-grid">
-          <div class="shot-card" onclick="openLightbox('assets/gallery/sofa2_max.jpg')">
-            <span class="shot-badge dark" data-ru="3ds Max • 750 000 полигонов" data-en="3ds Max • 750,000 Polygons">3ds Max • 750 000 полигонов</span>
-            <img src="assets/gallery/sofa2_max.jpg" alt="Sectional sofa closeup in 3ds Max" loading="lazy" />
-          </div>
-          <div class="shot-card" onclick="openLightbox('assets/gallery/mode_edges.jpg')">
-            <span class="shot-badge light" data-ru="Revit • Чёрные грани (контуры)" data-en="Revit • Black Contours">Revit • Чёрные грани (контуры)</span>
-            <img src="assets/gallery/mode_edges.jpg" alt="Revit family with crisp black contours" loading="lazy" />
-          </div>
-          <div class="shot-card" onclick="openLightbox('assets/gallery/mode_noedges.jpg')">
-            <span class="shot-badge light" data-ru="Revit • Чистый режим без граней" data-en="Revit • Smooth No-Edges Mode">Revit • Чистый режим без граней</span>
-            <img src="assets/gallery/mode_noedges.jpg" alt="Revit family without black contours" loading="lazy" />
-          </div>
-          <div class="shot-card" onclick="openLightbox('assets/gallery/mode_plan_di.jpg')">
-            <span class="shot-badge light" data-ru="Revit • 2D-план + размеры DI" data-en="Revit • Clean 2D Plan &amp; DI Dimensions">Revit • 2D-план + размеры DI</span>
-            <img src="assets/gallery/mode_plan_di.jpg" alt="Clean 2D floor plan with DI dimensions in Revit" loading="lazy" />
-          </div>
-        </div>
-        <div class="gal-caption">
-          <span data-ru="<strong>Полный контроль подачи:</strong> переключайте стиль граней в 1 клик, а 6 встроенных невидимых плоскостей позволяют сразу ставить размеры (DI) на плане этажа."
-                data-en="<strong>Full presentation control:</strong> toggle contour styles in 1 click, while 6 built-in invisible reference planes let you snap DI dimensions instantly on floor plans.">
-            <strong>Полный контроль подачи:</strong> переключайте стиль граней в 1 клик, а 6 встроенных невидимых плоскостей позволяют сразу ставить размеры (DI) на плане этажа.
           </span>
           <span class="gal-hint" data-ru="🔍 Кликните для увеличения" data-en="🔍 Click to zoom">🔍 Кликните для увеличения</span>
         </div>
