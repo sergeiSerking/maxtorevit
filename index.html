@@ -1515,9 +1515,9 @@
       </div>
       <div>
         <h4 data-ru="Контакты и реквизиты" data-en="Contacts &amp; Seller Info">Контакты и реквизиты</h4>
-        <p>Самозанятый (НПД): Клечковский Сергей Даниилович</p>
-        <p>ИНН: 780639828006</p>
-        <p>Telegram-канал (обновления): <a href="https://t.me/pancakeARCH" target="_blank" rel="noopener" style="display:inline">@pancakeARCH</a></p>
+        <p data-ru="Самозанятый (НПД): Клечковский Сергей Даниилович" data-en="Developer: Sergei Klechkovskii">Самозанятый (НПД): Клечковский Сергей Даниилович</p>
+        <p data-ru="ИНН: 780639828006" data-en="Tax ID: 780639828006">ИНН: 780639828006</p>
+        <p data-ru="Telegram-канал (обновления): <a href='https://t.me/pancakeARCH' target='_blank' rel='noopener' style='display:inline'>@pancakeARCH</a>" data-en="Telegram channel (updates): <a href='https://t.me/pancakeARCH' target='_blank' rel='noopener' style='display:inline'>@pancakeARCH</a>">Telegram-канал (обновления): <a href="https://t.me/pancakeARCH" target="_blank" rel="noopener" style="display:inline">@pancakeARCH</a></p>
         <p>Email: <a href="mailto:maxtorevit.support@gmail.com" style="display:inline">maxtorevit.support@gmail.com</a></p>
       </div>
     </div>
@@ -1795,10 +1795,13 @@
     if (e.key === "Escape") { closeLightbox(); closeCheckout(); }
   });
 
-  function toggleLang() {
-    isRu = !isRu;
+  function applyLang(ru, savePref) {
+    isRu = !!ru;
     document.getElementById('langBtn').textContent = isRu ? 'EN' : 'RU';
     document.documentElement.lang = isRu ? 'ru' : 'en';
+    document.title = isRu
+      ? 'MaxToRevit — Перенос моделей из 3ds Max в Revit без треугольников (.RFA)'
+      : 'MaxToRevit — 3ds Max to Clean Autodesk Revit Families (.RFA)';
     document.querySelectorAll('[data-ru][data-en]').forEach(el => {
       el.innerHTML = isRu ? el.getAttribute('data-ru') : el.getAttribute('data-en');
     });
@@ -1809,7 +1812,42 @@
     });
     const badge = document.getElementById("spyderBadge");
     if (badge) badge.textContent = isRu ? SPYDER_LABELS_RU[spyderIdx] : SPYDER_LABELS_EN[spyderIdx];
+    if (document.getElementById("checkoutModal").classList.contains("open")) {
+      selectedProvider = isRu ? "yookassa" : "lava";
+      renderCheckoutModal();
+    }
+    if (savePref) {
+      try { localStorage.setItem("m2r_lang", isRu ? "ru" : "en"); } catch {}
+    }
   }
+
+  function toggleLang() {
+    applyLang(!isRu, true);
+  }
+
+  (function initLanguage() {
+    let targetRu = true;
+    try {
+      const qLang = (new URLSearchParams(window.location.search).get("lang") || "").trim().toLowerCase();
+      if (qLang === "en") {
+        targetRu = false;
+      } else if (qLang === "ru") {
+        targetRu = true;
+      } else {
+        const saved = localStorage.getItem("m2r_lang");
+        if (saved === "en") {
+          targetRu = false;
+        } else if (saved === "ru") {
+          targetRu = true;
+        } else {
+          const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+          const primary = String(langs[0] || "en").toLowerCase();
+          targetRu = /^(ru|be|kk|uk)\b/.test(primary);
+        }
+      }
+    } catch {}
+    if (!targetRu) applyLang(false, false);
+  })();
 </script>
 </body>
 </html>
