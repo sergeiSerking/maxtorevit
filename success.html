@@ -172,13 +172,14 @@
     <div id="stateSuccess" class="hidden">
       <div class="status-pill">✓ Оплата подтверждена</div>
       <h1>Ваш лицензионный ключ готов!</h1>
-      <p class="sub">Сохраните этот ключ — он бессрочный и привязывается к вашему компьютеру при активации.</p>
+      <p class="sub" id="successSub">Сохраните этот ключ — он бессрочный и привязывается к вашему компьютеру при активации.</p>
 
       <div class="key-box">
         <div class="key-label">Лицензионный ключ MaxToRevit</div>
         <div class="key-value" id="licKeyText">M2R-XXXX-XXXX-XXXX-XXXX</div>
         <div class="btn-row">
           <button class="btn btn-primary" id="copyBtn" onclick="copyKey()">Скопировать ключ</button>
+          <button class="btn" id="dlTxtBtn" onclick="downloadKeyTxt()">Скачать ключ (.txt)</button>
           <a class="btn" href="downloads/MaxToRevit_Setup_v3.3.exe" download>Скачать установщик (.exe)</a>
           <a class="btn" href="downloads/MaxToRevit_Manual_v3.3.zip" download>ZIP (ручная установка)</a>
         </div>
@@ -227,6 +228,7 @@
     const params = new URLSearchParams(window.location.search);
     const orderId = (params.get("order") || "").trim();
     let currentKey = "";
+    let currentMeta = {};
     let attempts = 0;
 
     function show(id) {
@@ -254,6 +256,32 @@
       }
     }
 
+    function downloadKeyTxt() {
+      if (!currentKey) return;
+      const lines = [
+        "MaxToRevit — Лицензионный ключ",
+        "================================",
+        `Ключ:  ${currentKey}`,
+        `Тариф: ${currentMeta.plan || "Personal"} (до ${currentMeta.maxDevices || 1} ПК, бессрочно)`,
+        `Email: ${currentMeta.email || "—"}`,
+        `Заказ: #${(currentMeta.orderId || "").slice(0, 8).toUpperCase()}`,
+        "",
+        "Активация:",
+        "1. Установите MaxToRevit (https://sergeiserking.github.io/maxtorevit/)",
+        "2. Откройте Revit -> Надстройки (Add-Ins) -> Max -> Revit",
+        "3. Нажмите «Триал» в правом верхнем углу -> вставьте ключ -> «Активировать».",
+        "",
+        "Поддержка: maxtorevit.support@gmail.com | https://t.me/pancakeARCH"
+      ];
+      const blob = new Blob([lines.join("\r\n")], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MaxToRevit_Key_${currentKey}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
+
     async function pollOrder() {
       if (!orderId) {
         showError("Заказ не найден", "В ссылке отсутствует номер заказа.", "Если вы уже оплатили заказ, напишите на maxtorevit.support@gmail.com и укажите ваш Email.");
@@ -272,11 +300,15 @@
 
         if (data.status === "succeeded" && data.licenseKey) {
           currentKey = data.licenseKey;
+          currentMeta = data;
           document.getElementById("licKeyText").textContent = data.licenseKey;
           document.getElementById("metaPlan").textContent = `${data.plan} (до ${data.maxDevices} ПК)`;
           document.getElementById("metaEmail").textContent = data.email || "—";
           document.getElementById("metaOrder").textContent = data.orderId.slice(0, 8).toUpperCase();
           document.getElementById("metaAmount").textContent = `${parseInt(data.amount, 10)} ₽`;
+          if (data.emailSent && data.email) {
+            document.getElementById("successSub").textContent = `Копия ключа отправлена на ${data.email} (проверьте папку «Спам», если письма нет во входящих). Также вы можете скопировать или скачать ключ прямо здесь.`;
+          }
           show("stateSuccess");
           return;
         }

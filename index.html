@@ -1518,16 +1518,16 @@
       <div class="mp-price" id="mpPrice">2 990 ₽</div>
     </div>
     <form id="checkoutForm" onsubmit="submitCheckout(event)">
-      <label class="modal-label" for="buyerEmail" data-ru="Ваш Email (для чека и привязки заказа)" data-en="Your Email (for receipt &amp; license recovery)">Ваш Email (для чека и привязки заказа)</label>
+      <label class="modal-label" for="buyerEmail" data-ru="Ваш Email (на него придёт лицензионный ключ и чек)" data-en="Your Email (for license key delivery &amp; receipt)">Ваш Email (на него придёт лицензионный ключ и чек)</label>
       <input class="modal-input" id="buyerEmail" type="email" required placeholder="name@example.com" autocomplete="email" />
       <label class="modal-check">
-        <input type="checkbox" id="agreeOffer" checked required />
-        <span>Согласен с <a href="offer.html" target="_blank">публичной офертой</a> и <a href="privacy.html" target="_blank">политикой конфиденциальности</a></span>
+        <input type="checkbox" id="agreeOffer" required />
+        <span>Согласен с <a href="offer.html" target="_blank">публичной офертой</a> и даю согласие на обработку персональных данных согласно <a href="privacy.html" target="_blank">политике конфиденциальности</a></span>
       </label>
       <div class="modal-err" id="checkoutErr"></div>
       <button type="submit" class="btn btn-primary" id="paySubmitBtn" style="width:100%; padding:13px;">Перейти к оплате в ЮKassa</button>
     </form>
-    <div class="modal-methods">МИР · Visa · MasterCard · СБП · SberPay · T-Pay<br/>Ключ появится сразу на экране после оплаты</div>
+    <div class="modal-methods">МИР · Visa · MasterCard · СБП · SberPay · T-Pay<br/>Ключ появится на экране и придёт на Email сразу после оплаты</div>
   </div>
 </div>
 
