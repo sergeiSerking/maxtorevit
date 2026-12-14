@@ -20,6 +20,13 @@
     a.btn-secondary:hover { background: #363a44; border-color: #5b6070; }
     a.alt-link { display: inline-block; margin-top: 16px; color: #8cbce6; font-size: 13px; text-decoration: none; }
     a.alt-link:hover { text-decoration: underline; }
+    .survey { display: none; margin-top: 22px; padding-top: 18px; border-top: 1px solid #32353f; }
+    .survey.open { display: block; }
+    .survey-q { font-size: 13px; color: #cfd2dc; margin-bottom: 10px; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .chip { border: 1px solid #3b3f4a; background: #1a1c21; color: #d6d9e2; border-radius: 99px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
+    .chip:hover { background: #2e3340; border-color: #3b7dd8; color: #fff; }
+    .done { font-size: 13px; color: #86efac; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -32,14 +39,67 @@
       <a class="btn btn-secondary" id="siteBtn" href="index.html?lang=en">Open Official Website &amp; Guide →</a>
     </div>
     <a class="alt-link" id="exeLink" href="downloads/MaxToRevit_Setup_v3.3.exe" download onclick="trackDl()">or download automatic installer (.exe)</a>
+    <div class="survey" id="surveyBox">
+      <div class="survey-q" id="surveyQ">How did you hear about MaxToRevit?</div>
+      <div class="chips" id="surveyChips"></div>
+    </div>
   </div>
   <script>
+    var API_ORIGIN = "https://maxtorevit-license-server.mrsercing.workers.dev";
+    var PAGE_IS_RU = false;
+    var PAGE_SOURCE = (function () {
+      var d = "";
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        d = (qs.get("src") || qs.get("utm_source") || qs.get("ref") || "").trim();
+        if (!d && document.referrer) {
+          var h = new URL(document.referrer).hostname.toLowerCase();
+          if (h && h.indexOf("sergeiserking.github.io") === -1) d = h;
+        }
+        var saved = localStorage.getItem("m2r_src") || "";
+        if (d) {
+          if (!saved || saved === "direct") localStorage.setItem("m2r_src", d);
+          return (saved && saved !== "direct") ? saved : d;
+        }
+        if (saved) return saved;
+        localStorage.setItem("m2r_src", "direct");
+      } catch (e) {}
+      return d || "direct";
+    })();
+
+    function showSurvey() {
+      try { if (localStorage.getItem("m2r_survey_done") === "1") return; } catch (e) {}
+      var box = document.getElementById("surveyBox");
+      var q = document.getElementById("surveyQ");
+      var chips = document.getElementById("surveyChips");
+      q.textContent = PAGE_IS_RU ? "Откуда вы узнали о MaxToRevit?" : "How did you hear about MaxToRevit?";
+      var opts = PAGE_IS_RU
+        ? [["instagram","Instagram"],["threads","Threads"],["tiktok","TikTok"],["youtube","YouTube"],["telegram","Telegram"],["reddit","Reddit"],["scriptspot","ScriptSpot"],["search","Поиск"],["friends","Знакомые"]]
+        : [["scriptspot","ScriptSpot"],["reddit","Reddit"],["youtube","YouTube"],["instagram","Instagram"],["threads","Threads"],["tiktok","TikTok"],["search","Google"],["friends","Colleagues"],["other","Other"]];
+      chips.innerHTML = opts.map(function (o) {
+        return '<button type="button" class="chip" onclick="sendSurvey(\'' + o[0] + '\')">' + o[1] + '</button>';
+      }).join("");
+      box.classList.add("open");
+    }
+
+    function sendSurvey(ans) {
+      try { localStorage.setItem("m2r_survey_done", "1"); } catch (e) {}
+      try {
+        var body = JSON.stringify({ answer: ans });
+        if (navigator.sendBeacon) navigator.sendBeacon(API_ORIGIN + "/api/track-survey", new Blob([body], { type: "text/plain" }));
+        else fetch(API_ORIGIN + "/api/track-survey", { method: "POST", body: body, keepalive: true }).catch(function () {});
+      } catch (e) {}
+      document.getElementById("surveyChips").innerHTML = '<div class="done">' + (PAGE_IS_RU ? "Спасибо ✓" : "Thank you ✓") + '</div>';
+    }
+
     function trackDl() {
       try {
-        var url = "https://maxtorevit-license-server.mrsercing.workers.dev/api/track-download";
-        if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob(["{}"], { type: "text/plain" }));
-        else fetch(url, { method: "POST", keepalive: true }).catch(function () {});
+        var body = JSON.stringify({ source: PAGE_SOURCE });
+        var url = API_ORIGIN + "/api/track-download";
+        if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([body], { type: "text/plain" }));
+        else fetch(url, { method: "POST", body: body, keepalive: true }).catch(function () {});
       } catch (e) {}
+      setTimeout(showSurvey, 500);
     }
 
     (function () {
@@ -58,6 +118,7 @@
           }
         }
       } catch (e) {}
+      PAGE_IS_RU = isRu;
 
       if (isRu) {
         document.documentElement.lang = "ru";

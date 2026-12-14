@@ -506,6 +506,67 @@
       background: #2b2f3a;
       color: #fff;
     }
+    /* Non-intrusive 1-click source survey toast */
+    .survey-toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 950;
+      width: min(360px, calc(100vw - 36px));
+      background: #24262b;
+      border: 1px solid #3c404b;
+      border-radius: 12px;
+      padding: 15px 16px 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      display: none;
+    }
+    .survey-toast.open { display: block; }
+    .survey-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .survey-x {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .survey-x:hover { color: #fff; }
+    .survey-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .survey-chip {
+      border: 1px solid #3b3f4a;
+      background: #1a1c21;
+      color: #d6d9e2;
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .survey-chip:hover {
+      background: #2e3340;
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .survey-done {
+      font-size: 13px;
+      color: #86efac;
+      font-weight: 600;
+      padding: 4px 0 2px;
+    }
 
     /* Gallery Showcase */
     .gal-tabs {
@@ -1564,23 +1625,110 @@
   </div>
 </div>
 
+<div class="survey-toast" id="surveyToast">
+  <div class="survey-head">
+    <span id="surveyTitle">Откуда вы узнали о MaxToRevit?</span>
+    <button type="button" class="survey-x" onclick="closeSurvey(true)" aria-label="Close">&times;</button>
+  </div>
+  <div class="survey-chips" id="surveyChips"></div>
+</div>
+
 <script>
   const API_ORIGIN = "https://maxtorevit-license-server.mrsercing.workers.dev";
   const CHECKOUT_API = API_ORIGIN + "/api/checkout";
 
+  function detectTrafficSource() {
+    let detected = "";
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const qSrc = (qs.get("src") || qs.get("utm_source") || qs.get("ref") || "").trim();
+      if (qSrc) {
+        detected = qSrc;
+      } else if (document.referrer) {
+        const refHost = new URL(document.referrer).hostname.toLowerCase();
+        if (refHost && !refHost.includes("sergeiserking.github.io")) {
+          detected = refHost;
+        }
+      }
+      const saved = localStorage.getItem("m2r_src") || "";
+      if (detected) {
+        if (!saved || saved === "direct") {
+          localStorage.setItem("m2r_src", detected);
+        }
+        return saved && saved !== "direct" ? saved : detected;
+      }
+      if (saved) return saved;
+      localStorage.setItem("m2r_src", "direct");
+    } catch {}
+    return detected || "direct";
+  }
+
+  const SITE_SOURCE = detectTrafficSource();
+
   function sendMetric(endpoint) {
     try {
       const url = API_ORIGIN + endpoint;
+      const bodyStr = JSON.stringify({ source: SITE_SOURCE });
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(url, new Blob(["{}"], { type: "text/plain" }));
+        navigator.sendBeacon(url, new Blob([bodyStr], { type: "text/plain" }));
       } else {
-        fetch(url, { method: "POST", keepalive: true }).catch(() => {});
+        fetch(url, { method: "POST", body: bodyStr, keepalive: true }).catch(() => {});
       }
     } catch {}
   }
 
+  function showDownloadSurvey() {
+    try {
+      if (localStorage.getItem("m2r_survey_done") === "1") return;
+    } catch {}
+    const toast = document.getElementById("surveyToast");
+    const title = document.getElementById("surveyTitle");
+    const chips = document.getElementById("surveyChips");
+    if (!toast || !chips) return;
+    title.textContent = isRu ? "Откуда вы узнали о MaxToRevit?" : "How did you hear about MaxToRevit?";
+    const opts = isRu
+      ? [
+          ["instagram", "Instagram"], ["threads", "Threads"], ["tiktok", "TikTok"],
+          ["youtube", "YouTube"], ["telegram", "Telegram"], ["reddit", "Reddit"],
+          ["scriptspot", "ScriptSpot"], ["search", "Поиск"], ["friends", "Знакомые"]
+        ]
+      : [
+          ["scriptspot", "ScriptSpot"], ["reddit", "Reddit"], ["youtube", "YouTube"],
+          ["instagram", "Instagram"], ["threads", "Threads"], ["tiktok", "TikTok"],
+          ["search", "Google / Search"], ["friends", "Colleagues"], ["other", "Other"]
+        ];
+    chips.innerHTML = opts.map(([id, lbl]) =>
+      `<button type="button" class="survey-chip" onclick="submitSurvey('${id}')">${lbl}</button>`
+    ).join("");
+    toast.classList.add("open");
+  }
+
+  function closeSurvey(remember) {
+    const toast = document.getElementById("surveyToast");
+    if (toast) toast.classList.remove("open");
+    if (remember) {
+      try { localStorage.setItem("m2r_survey_done", "1"); } catch {}
+    }
+  }
+
+  function submitSurvey(ans) {
+    try { localStorage.setItem("m2r_survey_done", "1"); } catch {}
+    try {
+      const url = API_ORIGIN + "/api/track-survey";
+      const bodyStr = JSON.stringify({ answer: ans });
+      if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([bodyStr], { type: "text/plain" }));
+      else fetch(url, { method: "POST", body: bodyStr, keepalive: true }).catch(() => {});
+    } catch {}
+    const chips = document.getElementById("surveyChips");
+    if (chips) {
+      chips.innerHTML = `<div class="survey-done">${isRu ? "Спасибо за ответ ✓" : "Thank you ✓"}</div>`;
+    }
+    setTimeout(() => closeSurvey(false), 1400);
+  }
+
   function trackDownload() {
     sendMetric("/api/track-download");
+    setTimeout(showDownloadSurvey, 700);
   }
 
   // Anonymous daily visit counter (no personal data or tracking cookies)
@@ -1685,7 +1833,8 @@
           plan: selectedPlan,
           email,
           provider: selectedProvider,
-          lang: isRu ? "ru" : "en"
+          lang: isRu ? "ru" : "en",
+          source: SITE_SOURCE
         })
       });
       const data = await res.json();

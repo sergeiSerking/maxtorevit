@@ -150,6 +150,27 @@
       font-size: 14px;
     }
     .hidden { display: none; }
+    .buyer-survey {
+      background: #1b1d22;
+      border: 1px solid #2e3139;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .buyer-survey p { font-size: 13px; color: #cfd2dc; margin-bottom: 10px; font-weight: 600; }
+    .s-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .s-chip {
+      border: 1px solid #3b3f4a;
+      background: #14161a;
+      color: #d6d9e2;
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .s-chip:hover { background: #2d3240; border-color: var(--accent); color: #fff; }
+    .s-done { font-size: 13px; color: #86efac; font-weight: 600; }
     @media (max-width: 520px) {
       .card { padding: 24px 18px; }
       .meta { grid-template-columns: 1fr; }
@@ -199,6 +220,22 @@
           <li>Откройте <strong>Autodesk Revit</strong> → вкладка <strong>Надстройки (Add-Ins)</strong> → нажмите кнопку <strong>Max -> Revit</strong>.</li>
           <li>В правом верхнем углу окна нажмите на кнопку <strong>«Триал»</strong> → вставьте ваш ключ → нажмите <strong>«Активировать»</strong>. Плагин в 3ds Max разблокируется автоматически!</li>
         </ol>
+      </div>
+
+      <div class="buyer-survey" id="buyerSurvey">
+        <p>Откуда вы узнали о MaxToRevit? (1 клик — помогает нам развивать плагин)</p>
+        <div class="s-chips" id="buyerSurveyChips">
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('instagram')">Instagram</button>
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('threads')">Threads</button>
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('tiktok')">TikTok</button>
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('youtube')">YouTube</button>
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('telegram')">Telegram</button>
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('reddit')">Reddit</button>
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('scriptspot')">ScriptSpot</button>
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('vc')">VC.ru</button>
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('search')">Поиск</button>
+          <button type="button" class="s-chip" onclick="sendBuyerSurvey('friends')">Знакомые</button>
+        </div>
       </div>
 
       <p class="note">
@@ -280,6 +317,19 @@
       document.body.appendChild(a);
       a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
+
+    function sendBuyerSurvey(ans) {
+      try { localStorage.setItem("m2r_survey_done", "1"); } catch {}
+      try {
+        fetch(`${API_BASE}/api/track-survey`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ answer: ans, orderId: orderId || "" })
+        }).catch(() => {});
+      } catch {}
+      const box = document.getElementById("buyerSurveyChips");
+      if (box) box.innerHTML = '<div class="s-done">Спасибо за ответ! ✓</div>';
     }
 
     async function pollOrder() {
