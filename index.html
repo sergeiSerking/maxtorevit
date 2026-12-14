@@ -481,6 +481,31 @@
       color: var(--muted);
       margin-top: 12px;
     }
+    .pay-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #15171b;
+      border: 1px solid #2e3139;
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .pay-opt {
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .pay-opt.active {
+      background: #2b2f3a;
+      color: #fff;
+    }
 
     /* Gallery Showcase */
     .gal-tabs {
@@ -1399,7 +1424,7 @@
           <span class="badge-pop" data-ru="Стартовая цена" data-en="Launch Price">Стартовая цена</span>
           <div class="price-name">Personal (1 PC)</div>
           <div class="price-desc" data-ru="Для дизайнеров интерьеров, архитекторов и фрилансеров" data-en="For interior designers, architects &amp; freelancers">Для дизайнеров интерьеров, архитекторов и фрилансеров</div>
-          <div class="price-val" data-ru="2 990 ₽ <span class='old'>4 990 ₽</span>" data-en="$39 <span class='old'>$59</span>">2 990 ₽ <span class="old">4 990 ₽</span></div>
+          <div class="price-val" data-ru="2 990 ₽ <span class='old'>4 990 ₽</span>" data-en="$49 <span class='old'>$69</span>">2 990 ₽ <span class="old">4 990 ₽</span></div>
           <div class="price-sub" data-ru="Вечная лицензия • Без подписок" data-en="Lifetime license • One-time payment">Вечная лицензия • Без подписок</div>
           <ul class="price-list">
             <li data-ru="Безлимитное количество конвертаций" data-en="Unlimited model conversions">Безлимитное количество конвертаций</li>
@@ -1413,7 +1438,7 @@
         <div class="price-card">
           <div class="price-name">Studio (3 PCs)</div>
           <div class="price-desc" data-ru="Один ключ на всю студию дизайна или BIM-отдел" data-en="One shared key for design studios &amp; BIM teams">Один ключ на всю студию дизайна или BIM-отдел</div>
-          <div class="price-val" data-ru="6 990 ₽ <span class='old'>10 990 ₽</span>" data-en="$99 <span class='old'>$149</span>">6 990 ₽ <span class="old">10 990 ₽</span></div>
+          <div class="price-val" data-ru="6 990 ₽ <span class='old'>10 990 ₽</span>" data-en="$129 <span class='old'>$169</span>">6 990 ₽ <span class="old">10 990 ₽</span></div>
           <div class="price-sub" data-ru="Выгода более 20% за рабочее место" data-en="Save over 20% per seat">Выгода более 20% за рабочее место</div>
           <ul class="price-list">
             <li data-ru="До 3 компьютеров по одному ключу" data-en="Up to 3 PCs on one license key">До 3 компьютеров по одному ключу</li>
@@ -1508,7 +1533,7 @@
 
 <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this) closeCheckout()">
   <div class="modal-box">
-    <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Закрыть">&times;</button>
+    <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Close">&times;</button>
     <h3 data-ru="Покупка лицензии MaxToRevit" data-en="Buy MaxToRevit License">Покупка лицензии MaxToRevit</h3>
     <div class="modal-plan">
       <div>
@@ -1517,17 +1542,25 @@
       </div>
       <div class="mp-price" id="mpPrice">2 990 ₽</div>
     </div>
+    <div class="pay-switch" id="paySwitch">
+      <button type="button" class="pay-opt active" id="payOptRu" onclick="setPayProvider('yookassa')" data-ru="Карта РФ / СБП (₽)" data-en="Russian Card (RUB)">Карта РФ / СБП (₽)</button>
+      <button type="button" class="pay-opt" id="payOptInt" onclick="setPayProvider('lava')" data-ru="Иностр. карта / PayPal ($)" data-en="Card / PayPal ($)">Иностр. карта / PayPal ($)</button>
+    </div>
     <form id="checkoutForm" onsubmit="submitCheckout(event)">
-      <label class="modal-label" for="buyerEmail" data-ru="Ваш Email (на него придёт лицензионный ключ и чек)" data-en="Your Email (for license key delivery &amp; receipt)">Ваш Email (на него придёт лицензионный ключ и чек)</label>
+      <label class="modal-label" for="buyerEmail" data-ru="Ваш Email (на него придёт лицензионный ключ и чек)" data-en="Your Email (your lifetime license key will be sent here)">Ваш Email (на него придёт лицензионный ключ и чек)</label>
       <input class="modal-input" id="buyerEmail" type="email" required placeholder="name@example.com" autocomplete="email" />
       <label class="modal-check">
         <input type="checkbox" id="agreeOffer" required />
-        <span>Согласен с <a href="offer.html" target="_blank">публичной офертой</a> и даю согласие на обработку персональных данных согласно <a href="privacy.html" target="_blank">политике конфиденциальности</a></span>
+        <span id="agreeText"
+              data-ru="Согласен с <a href='offer.html' target='_blank'>публичной офертой</a> и даю согласие на обработку персональных данных согласно <a href='privacy.html' target='_blank'>политике конфиденциальности</a>"
+              data-en="I agree to the <a href='offer.html' target='_blank'>License Agreement</a> and <a href='privacy.html' target='_blank'>Privacy &amp; Refund Policy</a>">
+          Согласен с <a href="offer.html" target="_blank">публичной офертой</a> и даю согласие на обработку персональных данных согласно <a href="privacy.html" target="_blank">политике конфиденциальности</a>
+        </span>
       </label>
       <div class="modal-err" id="checkoutErr"></div>
       <button type="submit" class="btn btn-primary" id="paySubmitBtn" style="width:100%; padding:13px;">Перейти к оплате в ЮKassa</button>
     </form>
-    <div class="modal-methods">МИР · Visa · MasterCard · СБП · SberPay · T-Pay<br/>Ключ появится на экране и придёт на Email сразу после оплаты</div>
+    <div class="modal-methods" id="modalMethods">МИР · Visa · MasterCard · СБП · SberPay · T-Pay<br/>Ключ появится на экране и придёт на Email сразу после оплаты</div>
   </div>
 </div>
 
@@ -1563,21 +1596,62 @@
     }
   })();
   const PLAN_UI = {
-    personal: { name: "Personal (1 PC)", sub: "1 компьютер • Вечная лицензия", price: "2 990 ₽" },
-    studio:   { name: "Studio (3 PCs)",  sub: "До 3 компьютеров • Вечная лицензия", price: "6 990 ₽" }
+    personal: {
+      name: "Personal (1 PC)",
+      subRu: "1 компьютер • Вечная лицензия",
+      subEn: "1 PC • Lifetime license",
+      priceRu: "2 990 ₽",
+      priceUsd: "$49"
+    },
+    studio: {
+      name: "Studio (3 PCs)",
+      subRu: "До 3 компьютеров • Вечная лицензия",
+      subEn: "Up to 3 PCs • Lifetime license",
+      priceRu: "6 990 ₽",
+      priceUsd: "$129"
+    }
   };
   let selectedPlan = "personal";
+  let selectedProvider = "yookassa";
   let isRu = true;
+
+  function renderCheckoutModal() {
+    const info = PLAN_UI[selectedPlan];
+    const isLava = selectedProvider === "lava";
+    document.getElementById("mpName").textContent = info.name;
+    document.getElementById("mpSub").textContent = isRu ? info.subRu : info.subEn;
+    document.getElementById("mpPrice").textContent = isLava ? info.priceUsd : info.priceRu;
+    document.getElementById("payOptRu").classList.toggle("active", !isLava);
+    document.getElementById("payOptInt").classList.toggle("active", isLava);
+
+    const btn = document.getElementById("paySubmitBtn");
+    btn.disabled = false;
+    if (isLava) {
+      btn.textContent = isRu
+        ? `Перейти к оплате (${info.priceUsd})`
+        : `Continue to Checkout (${info.priceUsd})`;
+      document.getElementById("modalMethods").innerHTML = isRu
+        ? "Visa · MasterCard · PayPal (весь мир)<br/>Лицензионный ключ автоматически придёт на Email сразу после оплаты"
+        : "Visa · MasterCard · PayPal (Worldwide)<br/>Your lifetime license key is emailed automatically right after payment";
+    } else {
+      btn.textContent = isRu ? "Перейти к оплате в ЮKassa" : `Pay with Russian Card (${info.priceRu})`;
+      document.getElementById("modalMethods").innerHTML = isRu
+        ? "МИР · Visa · MasterCard · СБП · SberPay · T-Pay<br/>Ключ появится на экране и придёт на Email сразу после оплаты"
+        : "MIR · Russian Visa/MasterCard · SBP<br/>Key appears on screen and is sent to your Email right after payment";
+    }
+  }
+
+  function setPayProvider(prov) {
+    selectedProvider = prov === "lava" ? "lava" : "yookassa";
+    document.getElementById("checkoutErr").style.display = "none";
+    renderCheckoutModal();
+  }
 
   function openCheckout(planId) {
     selectedPlan = PLAN_UI[planId] ? planId : "personal";
-    const info = PLAN_UI[selectedPlan];
-    document.getElementById("mpName").textContent = info.name;
-    document.getElementById("mpSub").textContent = info.sub;
-    document.getElementById("mpPrice").textContent = info.price;
+    selectedProvider = isRu ? "yookassa" : "lava";
     document.getElementById("checkoutErr").style.display = "none";
-    document.getElementById("paySubmitBtn").disabled = false;
-    document.getElementById("paySubmitBtn").textContent = "Перейти к оплате в ЮKassa";
+    renderCheckoutModal();
     document.getElementById("checkoutModal").classList.add("open");
     setTimeout(() => document.getElementById("buyerEmail").focus(), 60);
   }
@@ -1594,18 +1668,25 @@
     errEl.style.display = "none";
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errEl.textContent = "Введите корректный Email адрес.";
+      errEl.textContent = isRu ? "Введите корректный Email адрес." : "Please enter a valid Email address.";
       errEl.style.display = "block";
       return;
     }
 
     btn.disabled = true;
-    btn.textContent = "Создаём платёж в ЮKassa...";
+    btn.textContent = selectedProvider === "lava"
+      ? (isRu ? "Создаём счёт (Lava.top)..." : "Redirecting to checkout...")
+      : (isRu ? "Создаём платёж в ЮKassa..." : "Creating payment...");
     try {
       const res = await fetch(CHECKOUT_API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: selectedPlan, email })
+        body: JSON.stringify({
+          plan: selectedPlan,
+          email,
+          provider: selectedProvider,
+          lang: isRu ? "ru" : "en"
+        })
       });
       const data = await res.json();
       if (!res.ok || !data.ok || !data.confirmationUrl) {
@@ -1613,9 +1694,10 @@
       }
       window.location.href = data.confirmationUrl;
     } catch (err) {
-      btn.disabled = false;
-      btn.textContent = "Перейти к оплате в ЮKassa";
-      errEl.innerHTML = "Не удалось соединиться с платёжным сервером. Попробуйте ещё раз или напишите на <a href='mailto:maxtorevit.support@gmail.com' style='color:#fff'>maxtorevit.support@gmail.com</a>.";
+      renderCheckoutModal();
+      errEl.innerHTML = isRu
+        ? "Не удалось соединиться с платёжным сервером. Попробуйте ещё раз или напишите на <a href='mailto:maxtorevit.support@gmail.com' style='color:#fff'>maxtorevit.support@gmail.com</a>."
+        : "Could not connect to the payment server. Please try again or email <a href='mailto:maxtorevit.support@gmail.com' style='color:#fff'>maxtorevit.support@gmail.com</a>.";
       errEl.style.display = "block";
     }
   }

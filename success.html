@@ -305,7 +305,8 @@
           document.getElementById("metaPlan").textContent = `${data.plan} (до ${data.maxDevices} ПК)`;
           document.getElementById("metaEmail").textContent = data.email || "—";
           document.getElementById("metaOrder").textContent = data.orderId.slice(0, 8).toUpperCase();
-          document.getElementById("metaAmount").textContent = `${parseInt(data.amount, 10)} ₽`;
+          const cur = (data.currency || "RUB").toUpperCase();
+          document.getElementById("metaAmount").textContent = cur === "USD" ? `$${parseFloat(data.amount)}` : `${parseInt(data.amount, 10)} ₽`;
           if (data.emailSent && data.email) {
             document.getElementById("successSub").textContent = `Копия ключа отправлена на ${data.email} (проверьте папку «Спам», если письма нет во входящих). Также вы можете скопировать или скачать ключ прямо здесь.`;
           }
