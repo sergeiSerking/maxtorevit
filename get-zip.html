@@ -3,28 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Downloading MaxToRevit — Manual ZIP</title>
+  <title>Download MaxToRevit v3.3 — Manual ZIP</title>
   <link rel="icon" href="assets/favicon.ico" />
-  <meta http-equiv="refresh" content="1; url=downloads/MaxToRevit_Manual_v3.3.zip" />
   <style>
+    * { box-sizing: border-box; }
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #1c1d20; color: #e6e7ec; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; padding: 24px; }
-    .card { max-width: 460px; width: 100%; background: #24262b; border: 1px solid #363942; border-radius: 14px; padding: 32px 28px; text-align: center; }
-    img { width: 48px; height: 48px; border-radius: 10px; margin-bottom: 14px; }
-    h1 { font-size: 20px; color: #fff; margin: 0 0 8px; }
-    p { font-size: 14px; color: #9a9da8; margin: 0 0 20px; line-height: 1.5; }
-    a.btn { display: inline-block; background: #3b7dd8; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 11px 22px; border-radius: 8px; }
-    a.sub { display: block; margin-top: 14px; color: #8cbce6; font-size: 13px; text-decoration: none; }
+    .card { max-width: 460px; width: 100%; background: #24262b; border: 1px solid #363942; border-radius: 14px; padding: 34px 28px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    img { width: 52px; height: 52px; border-radius: 11px; margin-bottom: 14px; }
+    h1 { font-size: 22px; color: #fff; margin: 0 0 8px; }
+    p { font-size: 14px; color: #9a9da8; margin: 0 0 24px; line-height: 1.55; }
+    .actions { display: flex; flex-direction: column; gap: 11px; }
+    a.btn { display: block; width: 100%; text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 13px 20px; border-radius: 9px; transition: background 0.15s, border-color 0.15s; }
+    a.btn-primary { background: #3b7dd8; color: #fff; border: 1px solid #3b7dd8; }
+    a.btn-primary:hover { background: #4a8be6; }
+    a.btn-secondary { background: #2d3038; color: #fff; border: 1px solid #454956; }
+    a.btn-secondary:hover { background: #363a44; border-color: #5b6070; }
+    a.alt-link { display: inline-block; margin-top: 16px; color: #8cbce6; font-size: 13px; text-decoration: none; }
+    a.alt-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="card">
     <img src="assets/logo.png" alt="MaxToRevit" />
-    <h1 id="tHead">Downloading MaxToRevit v3.3 (ZIP)</h1>
-    <p id="tDesc">The latest manual installation archive will start downloading automatically in a second.</p>
-    <a class="btn" id="dlLink" href="downloads/MaxToRevit_Manual_v3.3.zip" download>Download MaxToRevit_Manual_v3.3.zip</a>
-    <a class="sub" id="backLink" href="index.html?lang=en">← Back to MaxToRevit website</a>
+    <h1 id="tHead">MaxToRevit v3.3 (Manual ZIP)</h1>
+    <p id="tDesc">3ds Max (2020–2027) → Autodesk Revit (2022–2027).<br/>Contains only plugin files (.addin, .dll, .mse) and a quick guide.</p>
+    <div class="actions">
+      <a class="btn btn-primary" id="dlLink" href="downloads/MaxToRevit_Manual_v3.3.zip" download onclick="trackDl()">Download Manual ZIP (200 KB)</a>
+      <a class="btn btn-secondary" id="siteBtn" href="index.html?lang=en">Open Official Website &amp; Guide →</a>
+    </div>
+    <a class="alt-link" id="exeLink" href="downloads/MaxToRevit_Setup_v3.3.exe" download onclick="trackDl()">or download automatic installer (.exe)</a>
   </div>
   <script>
+    function trackDl() {
+      try {
+        var url = "https://maxtorevit-license-server.mrsercing.workers.dev/api/track-download";
+        if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob(["{}"], { type: "text/plain" }));
+        else fetch(url, { method: "POST", keepalive: true }).catch(function () {});
+      } catch (e) {}
+    }
+
     (function () {
       var isRu = false;
       try {
@@ -44,22 +61,15 @@
 
       if (isRu) {
         document.documentElement.lang = "ru";
-        document.title = "Скачивание MaxToRevit — ZIP-архив";
-        document.getElementById("tHead").textContent = "Загрузка MaxToRevit v3.3 (ZIP)";
-        document.getElementById("tDesc").textContent = "Актуальный архив для ручной установки начнёт скачиваться автоматически через секунду.";
-        document.getElementById("dlLink").textContent = "Скачать MaxToRevit_Manual_v3.3.zip";
-        var back = document.getElementById("backLink");
-        back.textContent = "← Вернуться на сайт MaxToRevit";
-        back.href = "index.html";
+        document.title = "Скачать MaxToRevit v3.3 — ZIP-архив";
+        document.getElementById("tHead").textContent = "MaxToRevit v3.3 (ZIP)";
+        document.getElementById("tDesc").innerHTML = "3ds Max (2020–2027) → Autodesk Revit (2022–2027).<br/>Внутри только файлы плагина (.addin, .dll, .mse) и инструкция.";
+        document.getElementById("dlLink").textContent = "Скачать ZIP-архив (200 КБ)";
+        var site = document.getElementById("siteBtn");
+        site.textContent = "Перейти на сайт и посмотреть примеры →";
+        site.href = "index.html";
+        document.getElementById("exeLink").textContent = "или скачать автоматический установщик (.exe)";
       }
-
-      try {
-        var url = "https://maxtorevit-license-server.mrsercing.workers.dev/api/track-download";
-        if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob(["{}"], { type: "text/plain" }));
-        else fetch(url, { method: "POST", keepalive: true }).catch(function () {});
-      } catch (e) {}
-
-      setTimeout(function () { window.location.href = "downloads/MaxToRevit_Manual_v3.3.zip"; }, 300);
     })();
   </script>
 </body>
