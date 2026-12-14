@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Скачивание MaxToRevit — Установщик</title>
+  <title>Downloading MaxToRevit — Installer</title>
   <link rel="icon" href="assets/favicon.ico" />
-  <meta http-equiv="refresh" content="0; url=downloads/MaxToRevit_Setup_v3.3.exe" />
+  <meta http-equiv="refresh" content="1; url=downloads/MaxToRevit_Setup_v3.3.exe" />
   <style>
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #1c1d20; color: #e6e7ec; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; padding: 24px; }
     .card { max-width: 460px; width: 100%; background: #24262b; border: 1px solid #363942; border-radius: 14px; padding: 32px 28px; text-align: center; }
@@ -19,13 +19,48 @@
 <body>
   <div class="card">
     <img src="assets/logo.png" alt="MaxToRevit" />
-    <h1>Загрузка MaxToRevit v3.3</h1>
-    <p>Актуальный установщик начнёт скачиваться автоматически через секунду.</p>
-    <a class="btn" id="dlLink" href="downloads/MaxToRevit_Setup_v3.3.exe" download>Скачать MaxToRevit_Setup_v3.3.exe</a>
-    <a class="sub" href="index.html">← Вернуться на сайт MaxToRevit</a>
+    <h1 id="tHead">Downloading MaxToRevit v3.3</h1>
+    <p id="tDesc">The latest installer will start downloading automatically in a second.</p>
+    <a class="btn" id="dlLink" href="downloads/MaxToRevit_Setup_v3.3.exe" download>Download MaxToRevit_Setup_v3.3.exe</a>
+    <a class="sub" id="backLink" href="index.html?lang=en">← Back to MaxToRevit website</a>
   </div>
   <script>
-    setTimeout(function () { window.location.href = "downloads/MaxToRevit_Setup_v3.3.exe"; }, 250);
+    (function () {
+      var isRu = false;
+      try {
+        var q = (new URLSearchParams(window.location.search).get("lang") || "").trim().toLowerCase();
+        if (q === "ru") isRu = true;
+        else if (q === "en") isRu = false;
+        else {
+          var saved = localStorage.getItem("m2r_lang");
+          if (saved === "ru") isRu = true;
+          else if (saved === "en") isRu = false;
+          else {
+            var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+            isRu = /^(ru|be|kk|uk)\b/.test(String(langs[0] || "en").toLowerCase());
+          }
+        }
+      } catch (e) {}
+
+      if (isRu) {
+        document.documentElement.lang = "ru";
+        document.title = "Скачивание MaxToRevit — Установщик";
+        document.getElementById("tHead").textContent = "Загрузка MaxToRevit v3.3";
+        document.getElementById("tDesc").textContent = "Актуальный установщик начнёт скачиваться автоматически через секунду.";
+        document.getElementById("dlLink").textContent = "Скачать MaxToRevit_Setup_v3.3.exe";
+        var back = document.getElementById("backLink");
+        back.textContent = "← Вернуться на сайт MaxToRevit";
+        back.href = "index.html";
+      }
+
+      try {
+        var url = "https://maxtorevit-license-server.mrsercing.workers.dev/api/track-download";
+        if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob(["{}"], { type: "text/plain" }));
+        else fetch(url, { method: "POST", keepalive: true }).catch(function () {});
+      } catch (e) {}
+
+      setTimeout(function () { window.location.href = "downloads/MaxToRevit_Setup_v3.3.exe"; }, 300);
+    })();
   </script>
 </body>
 </html>
