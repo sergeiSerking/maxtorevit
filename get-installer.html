@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download MaxToRevit v3.3 — Installer</title>
+  <title>Download MaxToRevit v3.4 — Installer</title>
   <link rel="icon" href="assets/favicon.ico" />
   <style>
     * { box-sizing: border-box; }
@@ -32,13 +32,13 @@
 <body>
   <div class="card">
     <img src="assets/logo.png" alt="MaxToRevit" />
-    <h1 id="tHead">MaxToRevit v3.3</h1>
+    <h1 id="tHead">MaxToRevit v3.4</h1>
     <p id="tDesc">3ds Max (2020–2027) → Autodesk Revit (2022–2027).<br/>Includes 5 free trial conversions — no registration required.</p>
     <div class="actions">
-      <a class="btn btn-primary" id="dlLink" href="downloads/MaxToRevit_Setup_v3.3.exe" download onclick="trackDl()">Download Installer (.exe)</a>
+      <a class="btn btn-primary" id="dlLink" href="downloads/MaxToRevit_Setup_v3.4.exe" download onclick="trackDl()">Download Installer (.exe)</a>
       <a class="btn btn-secondary" id="siteBtn" href="index.html?lang=en">Open Official Website &amp; Guide →</a>
     </div>
-    <a class="alt-link" id="zipLink" href="downloads/MaxToRevit_Manual_v3.3.zip" download onclick="trackDl()">or download manual ZIP archive (200 KB)</a>
+    <a class="alt-link" id="zipLink" href="downloads/MaxToRevit_Manual_v3.4.zip" download onclick="trackDl()">or download manual ZIP archive (250 KB)</a>
     <div class="survey" id="surveyBox">
       <div class="survey-q" id="surveyQ">How did you hear about MaxToRevit?</div>
       <div class="chips" id="surveyChips"></div>
@@ -122,14 +122,14 @@
 
       if (isRu) {
         document.documentElement.lang = "ru";
-        document.title = "Скачать MaxToRevit v3.3 — Установщик";
-        document.getElementById("tHead").textContent = "MaxToRevit v3.3";
+        document.title = "Скачать MaxToRevit v3.4 — Установщик";
+        document.getElementById("tHead").textContent = "MaxToRevit v3.4";
         document.getElementById("tDesc").innerHTML = "3ds Max (2020–2027) → Autodesk Revit (2022–2027).<br/>5 бесплатных конвертаций в триале — без регистрации.";
         document.getElementById("dlLink").textContent = "Скачать установщик (.exe)";
         var site = document.getElementById("siteBtn");
         site.textContent = "Перейти на сайт и посмотреть примеры →";
         site.href = "index.html";
-        document.getElementById("zipLink").textContent = "или скачать ZIP для ручной установки (200 КБ)";
+        document.getElementById("zipLink").textContent = "или скачать ZIP для ручной установки (250 КБ)";
       }
     })();
   </script>
